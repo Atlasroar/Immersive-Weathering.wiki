@@ -6,6 +6,11 @@ These descriptions cover systems and interactions represented in the current
 source. They are not an exhaustive recipe book or a claim that every modded
 variant works. Settings and datapacks can change availability and probabilities.
 
+For reproducible in-game checks, use the
+[feature test sheet](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Feature-testing). It separates random growth from tool
+actions, physics, weather, fluid generators, and world generation, and includes
+a dedicated stone-brick comparison matrix.
+
 ## Weathering and restoring builds
 
 | System | Intended behavior and player interaction |
@@ -52,9 +57,9 @@ cold or lightning effects.
 ## Recipes and natural generators
 
 For exact crafting recipes, consult the installed pack's recipe display and the
-[shipped recipes](https://github.com/Atlasroar/Immersive-Weathering/tree/7d44c8779ccaad6989812b12886d54f4166b8487/src/main/resources/data/immersive_weathering/recipes).
+[shipped recipes](https://github.com/Atlasroar/Immersive-Weathering/tree/15651a82898ec1b5302b050d9c945de9c923316d/src/main/resources/data/immersive_weathering/recipes).
 Natural fluid generators have separate
-[data definitions](https://github.com/Atlasroar/Immersive-Weathering/tree/7d44c8779ccaad6989812b12886d54f4166b8487/src/main/resources/data/immersive_weathering/fluid_generators);
+[data definitions](https://github.com/Atlasroar/Immersive-Weathering/tree/15651a82898ec1b5302b050d9c945de9c923316d/src/main/resources/data/immersive_weathering/fluid_generators);
 their output depends on flow, neighboring blocks, and generator priority.
 Do not rely on older upstream wiki layouts as current instructions.
 

@@ -6,6 +6,7 @@
 | --- | --- |
 | [Getting started](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Getting-started) | Fabric installation, required dependencies, multiplayer, and backups |
 | [Features and interactions](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Features) | Weathering, leaf piles, bark, soils, frost, and practical controls |
+| [In-game feature test sheet](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Feature-testing) | Source-backed setups, expected results, controls, and a stone-brick comparison matrix |
 | [Configuration](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Configuration) | Client versus simulation settings, leaf blacklists, and datapacks |
 | [Troubleshooting](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Troubleshooting) | Known Fabric reports, safe workarounds, and useful bug-report information |
 

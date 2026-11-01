@@ -3,6 +3,7 @@
 ## [Players](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players)
 
 - [Configuration](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Configuration)
+- [In-game feature test sheet](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Feature-testing)
 - [Features and interactions](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Features)
 - [Getting started](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Getting-started)
 - [Troubleshooting](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Troubleshooting)
