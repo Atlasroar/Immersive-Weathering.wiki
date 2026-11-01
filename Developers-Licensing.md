@@ -5,12 +5,12 @@
 ## Upstream license
 
 This fork retains the upstream GNU Lesser General Public License, version 3,
-verbatim in [LICENSE](https://github.com/Atlasroar/Immersive-Weathering/blob/8e6ab2ec1974cff8a7f4148b437bab458d1f600c/LICENSE). The existing file was already identical
+verbatim in [LICENSE](https://github.com/Atlasroar/Immersive-Weathering/blob/7d44c8779ccaad6989812b12886d54f4166b8487/LICENSE). The existing file was already identical
 to the upstream `1.20.0-multiloader` license when this wiki was introduced; no
 relicensing or replacement of author notices was necessary.
 
 LGPLv3 incorporates GPLv3 terms with additional permissions. The unmodified
-GNU GPLv3 text is supplied in [COPYING](https://github.com/Atlasroar/Immersive-Weathering/blob/8e6ab2ec1974cff8a7f4148b437bab458d1f600c/COPYING), obtained from
+GNU GPLv3 text is supplied in [COPYING](https://github.com/Atlasroar/Immersive-Weathering/blob/7d44c8779ccaad6989812b12886d54f4166b8487/COPYING), obtained from
 [GNU's official license text](https://www.gnu.org/licenses/gpl-3.0.txt).
 These two documents provide the license terms; this guide is not legal advice.
 
@@ -20,7 +20,7 @@ from the LGPL text explaining how such grants work.
 
 ## Third-party material
 
-[ATTRIBUTIONS](https://github.com/Atlasroar/Immersive-Weathering/blob/8e6ab2ec1974cff8a7f4148b437bab458d1f600c/ATTRIBUTIONS) credits InspectorJ's icicle cracking sounds
+[ATTRIBUTIONS](https://github.com/Atlasroar/Immersive-Weathering/blob/7d44c8779ccaad6989812b12886d54f4166b8487/ATTRIBUTIONS) credits InspectorJ's icicle cracking sounds
 and identifies their CC BY 3.0 license. Retain that notice and its source/license
 links. Do not assume every external asset inherits the code's LGPL license.
 
