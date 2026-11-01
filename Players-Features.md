@@ -52,9 +52,9 @@ cold or lightning effects.
 ## Recipes and natural generators
 
 For exact crafting recipes, consult the installed pack's recipe display and the
-[shipped recipes](https://github.com/Atlasroar/Immersive-Weathering/tree/6dd4d9653000a777dcc78ed7585a1bc9157ffa6e/common/src/main/resources/data/immersive_weathering/recipes).
+[shipped recipes](https://github.com/Atlasroar/Immersive-Weathering/tree/56ed3501dde15e3f31555599c1ebac4597747afb/src/main/resources/data/immersive_weathering/recipes).
 Natural fluid generators have separate
-[data definitions](https://github.com/Atlasroar/Immersive-Weathering/tree/6dd4d9653000a777dcc78ed7585a1bc9157ffa6e/common/src/main/resources/data/immersive_weathering/fluid_generators);
+[data definitions](https://github.com/Atlasroar/Immersive-Weathering/tree/56ed3501dde15e3f31555599c1ebac4597747afb/src/main/resources/data/immersive_weathering/fluid_generators);
 their output depends on flow, neighboring blocks, and generator priority.
 Do not rely on older upstream wiki layouts as current instructions.
 
