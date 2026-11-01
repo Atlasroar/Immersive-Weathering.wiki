@@ -5,7 +5,7 @@
 ## Shipped data
 
 The main data root is
-[`data/immersive_weathering`](https://github.com/Atlasroar/Immersive-Weathering/tree/c8299bff3ff6d08d4de84981d3d7d272de3dadc8/src/main/resources/data/immersive_weathering).
+[`data/immersive_weathering`](https://github.com/Atlasroar/Immersive-Weathering/tree/518cf264bd074380d0778d8ab7fd06c86069632b/src/main/resources/data/immersive_weathering).
 Recipes, loot, tags, worldgen definitions, block growths, and fluid generators
 are separate resources. Data IDs are namespaced; file paths are part of their
 contracts. Inventories and tick-source names are in the
@@ -36,7 +36,7 @@ an implementation detail with baseline fallback, not a datapack radius limit.
 
 ## Paired output placement
 
-[`BlockPair`](https://github.com/Atlasroar/Immersive-Weathering/blob/c8299bff3ff6d08d4de84981d3d7d272de3dadc8/src/main/java/com/ordana/immersive_weathering/data/block_growths/BlockPair.java)
+[`BlockPair`](https://github.com/Atlasroar/Immersive-Weathering/blob/518cf264bd074380d0778d8ab7fd06c86069632b/src/main/java/com/ordana/immersive_weathering/data/block_growths/BlockPair.java)
 encodes `block` at the selected target and optional `above_block` one block
 **vertically above that target**, not along the growth face. `target_self`
 selects the owner position; otherwise the face chooses the adjacent target.
@@ -92,10 +92,10 @@ For Minecraft 1.20.1, create a datapack with a root `pack.mcmeta`:
 ```
 
 Copy the shipped
-[`weeds.json`](https://github.com/Atlasroar/Immersive-Weathering/blob/c8299bff3ff6d08d4de84981d3d7d272de3dadc8/src/main/resources/data/immersive_weathering/block_growths/weeds.json)
+[`weeds.json`](https://github.com/Atlasroar/Immersive-Weathering/blob/518cf264bd074380d0778d8ab7fd06c86069632b/src/main/resources/data/immersive_weathering/block_growths/weeds.json)
 to `data\immersive_weathering\block_growths\weeds.json` in that pack and change
 only `growth_chance` to `0`. Preserve the rest of the valid definition. Override
-[`weeds_spread.json`](https://github.com/Atlasroar/Immersive-Weathering/blob/c8299bff3ff6d08d4de84981d3d7d272de3dadc8/src/main/resources/data/immersive_weathering/block_growths/weeds_spread.json)
+[`weeds_spread.json`](https://github.com/Atlasroar/Immersive-Weathering/blob/518cf264bd074380d0778d8ab7fd06c86069632b/src/main/resources/data/immersive_weathering/block_growths/weeds_spread.json)
 separately if spreading should also stop. Install the pack in the world's
 `datapacks` directory, use `/reload`, and inspect logs and effective behavior.
 
@@ -103,6 +103,36 @@ Alternatively, the common growth blacklist accepts `weeds` and `weeds_spread`.
 The current handler compares the resource path without namespace or `.json`,
 so equal paths in different namespaces are not distinguished by that setting.
 This is a broad existing contract, not a recommendation for new API design.
+
+## Snow host data and persistence
+
+The [snow architecture](https://github.com/Atlasroar/Immersive-Weathering/wiki/Developers-Architecture#standalone-snow-ownership) defines the
+new deterministic `immersive_weathering:snow_covered_<vanilla_path>` IDs. These
+are ordinary block states with `layers=1..8` and the dry host's property values;
+double plants retain `half`. They do not have block items or block entities.
+Do not remap old `snowy_*` masonry IDs, change their growth JSON, or migrate world
+data into these containers.
+
+`tools/snow_resources.py` derives the explicit host inventory from `SnowHosts`
+and generates static multipart blockstates, eight snow models and IW semantic
+tags. Run it after intentional host/resource changes, then `--check`. Vanilla
+append-only tags reference these IW tags for fences, walls, mining and flowers;
+keep existing tag values. The supported vanilla hosts do not require a raised
+mining tier: do not infer `needs_stone_tool` from a blackstone/deepslate name.
+Original host loot tables remain authoritative and can still be overridden by
+datapacks. The snow half evaluates the vanilla snow table with the current
+player/tool context; unsupported landing overflow instead returns layer items.
+
+The falling entity stores a vanilla `minecraft:snow` block state and its count
+in the existing `BlockState` NBT; it never stores or moves the hidden host.
+Layer 8 remains `minecraft:snow[layers=8]`, not an automatic conversion to the
+snow-block ID. Source-water contact is the one intentional ice-conversion sink.
+No custom per-cell network payload or new migration/data-fixer schema is added.
+
+Common `snow.*` settings are not datapack growth definitions. Extra accumulation
+uses only vanilla's sampled server chunk hook, not a second block-growth entry.
+The [configuration contract](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Configuration#standalone-snow) explains
+the bounded column cap and gamerule-1 sentinel. Existing growths remain independent.
 
 ## Generated resources
 
