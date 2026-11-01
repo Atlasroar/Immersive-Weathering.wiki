@@ -5,7 +5,7 @@
 ## Shipped data
 
 The main data root is
-[`data/immersive_weathering`](../../../src/main/resources/data/immersive_weathering).
+[`data/immersive_weathering`](https://github.com/Atlasroar/Immersive-Weathering/tree/8e6ab2ec1974cff8a7f4148b437bab458d1f600c/src/main/resources/data/immersive_weathering).
 Recipes, loot, tags, worldgen definitions, block growths, and fluid generators
 are separate resources. Data IDs are namespaced; file paths are part of their
 contracts. Inventories and tick-source names are in the
@@ -25,6 +25,15 @@ source. Plant growth must respect survival, both halves of double blocks,
 neighbor-shape updates, and waterlogging. Read the placement code before copying
 a definition to a new block type.
 
+The `generate_if_not_too_many` area condition shifts its center by `yOffset`
+before seeding both traversal and predicate randomness. Its optimized traversal
+preserves the original shuffled Manhattan position order, possible-block/includes
+short circuit, `must_have`/`else if must_not_have` predicate order, and early-exit
+rules, including existing `requiredAmount` -1/0 edge cases. This allocation change
+does not reinterpret those values, change JSON/config defaults or chances, skip
+callbacks, throttle ticks, or alter sky-tick RNG/cadence. The geometry budget is
+an implementation detail with baseline fallback, not a datapack radius limit.
+
 ## Example: override weeds
 
 For Minecraft 1.20.1, create a datapack with a root `pack.mcmeta`:
@@ -39,10 +48,10 @@ For Minecraft 1.20.1, create a datapack with a root `pack.mcmeta`:
 ```
 
 Copy the shipped
-[`weeds.json`](../../../src/main/resources/data/immersive_weathering/block_growths/weeds.json)
+[`weeds.json`](https://github.com/Atlasroar/Immersive-Weathering/blob/8e6ab2ec1974cff8a7f4148b437bab458d1f600c/src/main/resources/data/immersive_weathering/block_growths/weeds.json)
 to `data\immersive_weathering\block_growths\weeds.json` in that pack and change
 only `growth_chance` to `0`. Preserve the rest of the valid definition. Override
-[`weeds_spread.json`](../../../src/main/resources/data/immersive_weathering/block_growths/weeds_spread.json)
+[`weeds_spread.json`](https://github.com/Atlasroar/Immersive-Weathering/blob/8e6ab2ec1974cff8a7f4148b437bab458d1f600c/src/main/resources/data/immersive_weathering/block_growths/weeds_spread.json)
 separately if spreading should also stop. Install the pack in the world's
 `datapacks` directory, use `/reload`, and inspect logs and effective behavior.
 
