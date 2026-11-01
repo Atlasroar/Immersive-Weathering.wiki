@@ -3,10 +3,64 @@
 [Wiki home](https://github.com/Atlasroar/Immersive-Weathering/wiki/Home) | [Players](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players) | [Developers](https://github.com/Atlasroar/Immersive-Weathering/wiki/Developers)
 
 **Target:** Immersive Weathering **2.0.6-beta.2**, Minecraft **1.20.1**, Fabric.
-This is a source-backed manual acceptance checklist, not a record of completed
-gameplay tests. All results start **Not run**. The report that most features
-appear to work is encouraging, but does not establish individual case results.
+This is a source-backed manual acceptance checklist with a dated user-reported
+results ledger below. The detailed tables remain a **reusable blank checklist**:
+their `Not run` cells are template defaults, not the current test-round verdicts.
+Use the dated ledger for recorded outcomes.
 Datapacks, configuration, other mods, and later releases can change expectations.
+
+## Reported results: November 1, 2026
+
+The tester supplied these verdicts for the current beta.2 test round. They are
+**user-reported in-game observations**, not independent reproductions or proof
+that every control/subcase in a combined row was exercised. The planned method
+was accelerated random ticking; exact effective gamerules, durations, counts,
+world seed/coordinates, configurations, logs, screenshots, and a fresh complete
+mod/version inventory were not supplied with this report.
+
+| Group | Reported Pass | Other outcomes / coverage limits |
+| --- | --- | --- |
+| Weathering | W01-W10 | W01 and W02 explicitly passed for all listed blocks. W09/W10 retain the reported pass, but steel-wool coverage is unresolved; see below. |
+| Stone-brick subcases | SB01-SB06 | All passed. The tester explicitly authorized closure of #11. |
+| Trees | T01-T11 | All reported Pass; no individual biome/modded-tree/control inventory supplied. |
+| Soil and plants | G01-G06, G08-G09, G12-G13 | **G07 Fail:** double-tall blocks do not appear to work. G11 and G14 **Not observed**. **G10 not reported**. |
+| Cold/weather | C01-C07, C09-C13 | **C08 mixed:** hanging-ice/support-loss drop Pass; **vibration does not work**. |
+| Fire/lightning | H01-H05, H09-H10 | H06-H08 **Not observed**. |
+| Fluid generators | None reported | **R01-R14 not reported**, not failed or passed by implication. |
+| Other/regressions | Q01-Q06, Q08-Q09 | Q07 **Not applicable**. Q08's broad pass does not establish individual optional-mod combinations. |
+
+Across the 81 main cases this records **58 reported passes** (including the
+qualified W09/W10 reports), **one failure**, **one mixed result**, **five Not
+observed**, **one Not applicable**, and **15 not reported**. SB01-SB06 are six
+additional subcases, not additional main cases. Keep missing reports distinct
+from unsuccessful observations.
+
+**Stone-brick report closed:** [#11](https://github.com/Atlasroar/Immersive-Weathering/issues/11)
+was closed as completed at the tester's explicit request, based on W01-W06 and
+SB01-SB06 passing. No new code fix or measured equality of spread rates is
+claimed.
+
+**G07 follow-up:** the tester reports double-tall growth does not appear to
+work. This combined case includes grass -> tall grass, fern -> large fern,
+and seagrass -> tall seagrass; which individual transitions failed was not
+specified. Preserve the reported failure without inventing a root cause or
+claiming a fix.
+
+**C08 follow-up:** falling after support loss passed, while vibration-triggered
+falling failed according to the tester. This is consistent with the source
+discrepancy documented in section C, but the report does not yet isolate the
+event, distance, listener setting, or exact causal path.
+
+**W09/W10 steel-wool discrepancy:** the tester could not find steel wool and
+reported that axes replaced it in 1.20.1. Their axe observations and overall
+pass verdicts are preserved. However, this fork still registers
+`immersive_weathering:steel_wool` in
+[ModItems](https://github.com/Atlasroar/Immersive-Weathering/blob/2ad55abd1c6600ea441f208da64782a2138b781b/src/main/java/com/ordana/immersive_weathering/reg/ModItems.java)
+and retains its interaction path in
+[ModEvents](https://github.com/Atlasroar/Immersive-Weathering/blob/2ad55abd1c6600ea441f208da64782a2138b781b/src/main/java/com/ordana/immersive_weathering/events/ModEvents.java).
+The claim of removal/replacement is therefore **not confirmed for this build**.
+Steel-wool acquisition/use and exact axe coverage remain unresolved; the report
+does not validate absent steel-wool interactions.
 
 ## Prepare a disposable test world
 
@@ -121,11 +175,12 @@ including the mapped shapes. These are not all moss families.
 
 Record the exact missing behavior in
 [#11](https://github.com/Atlasroar/Immersive-Weathering/issues/11): moss,
-cracking, tool conversion, or a different growth. That report remains
-unreproduced; the performance beta did not claim to fix its rates.
+cracking, tool conversion, or a different growth. That report was closed after
+the November 1 tester confirmation above; the performance beta did not claim
+a separate rate fix.
 Authoritative variant maps:
-[Mossable](https://github.com/Atlasroar/Immersive-Weathering/blob/15651a82898ec1b5302b050d9c945de9c923316d/src/main/java/com/ordana/immersive_weathering/blocks/mossy/Mossable.java)
-and [Crackable](https://github.com/Atlasroar/Immersive-Weathering/blob/15651a82898ec1b5302b050d9c945de9c923316d/src/main/java/com/ordana/immersive_weathering/blocks/cracked/Crackable.java).
+[Mossable](https://github.com/Atlasroar/Immersive-Weathering/blob/2ad55abd1c6600ea441f208da64782a2138b781b/src/main/java/com/ordana/immersive_weathering/blocks/mossy/Mossable.java)
+and [Crackable](https://github.com/Atlasroar/Immersive-Weathering/blob/2ad55abd1c6600ea441f208da64782a2138b781b/src/main/java/com/ordana/immersive_weathering/blocks/cracked/Crackable.java).
 
 ## T: trees, piles, ivy, and azalea
 
@@ -199,7 +254,7 @@ For each row, record a vegetation result and, where present, a sapling result.
 | Desert / badlands / eroded badlands | Grass, dune grass, dead bush | No separate rule for these three |
 | Wooded badlands / savanna / savanna plateau / windswept savanna | Grass, dune grass, dead bush | Acacia |
 
-The [shipped growth definitions](https://github.com/Atlasroar/Immersive-Weathering/tree/15651a82898ec1b5302b050d9c945de9c923316d/src/main/resources/data/immersive_weathering/block_growths)
+The [shipped growth definitions](https://github.com/Atlasroar/Immersive-Weathering/tree/2ad55abd1c6600ea441f208da64782a2138b781b/src/main/resources/data/immersive_weathering/block_growths)
 are authoritative for exact owners, biome lists, replacement predicates, output
 weights, density checks, and chances. The base and biome-specific rules can both
 apply; disabling just one grass rule does not necessarily remove all grass.
@@ -223,7 +278,7 @@ apply; disabling just one grass rule does not necessarily remove all grass.
 | C13 | Put a multi-layer sand pile over a supported sandable block. Separately test ordinary/red sandstone ledges with air directly below and a landing floor underneath. | The ordinary sand-layer seeping rule can thin piles with more than one layer while making the block below sandy. Sandstone/red sandstone generate their matching layers below into eligible air. Do not assume every red layer has the same seeping rule. | Not run |
 
 **Vibration discrepancy, not yet reproduced in game:** the inspected
-[icicle listener](https://github.com/Atlasroar/Immersive-Weathering/blob/15651a82898ec1b5302b050d9c945de9c923316d/src/main/java/com/ordana/immersive_weathering/entities/IcicleBlockEntity.java)
+[icicle listener](https://github.com/Atlasroar/Immersive-Weathering/blob/2ad55abd1c6600ea441f208da64782a2138b781b/src/main/java/com/ordana/immersive_weathering/entities/IcicleBlockEntity.java)
 looks up volume using `context.affectedState()` in a map keyed by `GameEvent`,
 rather than using the event. This suggests vibration-only falling may not
 trigger. Ordinary footsteps are not in its explicit event-volume table either.
@@ -232,7 +287,7 @@ do not try to compensate with a larger random-tick speed. Recreate the icicle
 after changing the reaction flag: listener radius is captured at construction.
 
 **Food/config caveat:** the inspected
-[icicle food definition](https://github.com/Atlasroar/Immersive-Weathering/blob/15651a82898ec1b5302b050d9c945de9c923316d/src/main/java/com/ordana/immersive_weathering/reg/ModFoods.java)
+[icicle food definition](https://github.com/Atlasroar/Immersive-Weathering/blob/2ad55abd1c6600ea441f208da64782a2138b781b/src/main/java/com/ordana/immersive_weathering/reg/ModFoods.java)
 unconditionally includes 80 game ticks of Fire Resistance. Do not assume the
 separate `icicle_fire_resistance` flag is a verified working gate. Likewise,
 the inspected brick-repair handler does not check the setting named
@@ -287,8 +342,8 @@ retest unexpected results without accelerated magma growth.
 | R13 | Bring water into contact with `nulch_block[molten=true]`. | Nulch becomes `molten=false`; water is the trigger, nulch the target. | Not run |
 | R14 | Bring lava into contact with sand/red sand in the sand tag. | The contacted sand target becomes vitrified sand, without needing lightning. | Not run |
 
-Exact [fluid-generator JSON](https://github.com/Atlasroar/Immersive-Weathering/tree/15651a82898ec1b5302b050d9c945de9c923316d/src/main/resources/data/immersive_weathering/fluid_generators)
-and [adjacency interpretation](https://github.com/Atlasroar/Immersive-Weathering/blob/15651a82898ec1b5302b050d9c945de9c923316d/src/main/java/com/ordana/immersive_weathering/data/fluid_generators/SelfFluidGenerator.java)
+Exact [fluid-generator JSON](https://github.com/Atlasroar/Immersive-Weathering/tree/2ad55abd1c6600ea441f208da64782a2138b781b/src/main/resources/data/immersive_weathering/fluid_generators)
+and [adjacency interpretation](https://github.com/Atlasroar/Immersive-Weathering/blob/2ad55abd1c6600ea441f208da64782a2138b781b/src/main/java/com/ordana/immersive_weathering/data/fluid_generators/SelfFluidGenerator.java)
 are the reference if a rig gives an unexpected result.
 
 ## Q: crafting, presentation, configuration, and regressions
@@ -306,8 +361,8 @@ are the reference if a rig gives an unexpected result.
 | Q09 | Observe the same bounded small growth plots at rate 3 and 1000; save, quit, reopen, leave/re-enter chunks, and change dimension. Inspect logs each time. | No new exceptions, lost blocks, stale growth behavior, or persistent falling-entity buildup. Acceleration may cause lag; this is stability evidence, not a TPS/MSPT benchmark or proof that rates match an older release. | Not run |
 
 Worldgen eligibility is registered in
-[ModFeatures](https://github.com/Atlasroar/Immersive-Weathering/blob/15651a82898ec1b5302b050d9c945de9c923316d/src/main/java/com/ordana/immersive_weathering/reg/ModFeatures.java);
-[biome tags](https://github.com/Atlasroar/Immersive-Weathering/tree/15651a82898ec1b5302b050d9c945de9c923316d/src/main/resources/data/immersive_weathering/tags/worldgen/biome)
+[ModFeatures](https://github.com/Atlasroar/Immersive-Weathering/blob/2ad55abd1c6600ea441f208da64782a2138b781b/src/main/java/com/ordana/immersive_weathering/reg/ModFeatures.java);
+[biome tags](https://github.com/Atlasroar/Immersive-Weathering/tree/2ad55abd1c6600ea441f208da64782a2138b781b/src/main/resources/data/immersive_weathering/tags/worldgen/biome)
 and configured/placed features determine actual sites. Use the
 [configuration guide](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Configuration) and
 [generated reference](https://github.com/Atlasroar/Immersive-Weathering/wiki/Developers-Reference) for settings/defaults,
