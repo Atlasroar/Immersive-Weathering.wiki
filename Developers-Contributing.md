@@ -9,6 +9,10 @@ and [player troubleshooting](https://github.com/Atlasroar/Immersive-Weathering/w
 reports. Record exact versions and minimize the Fabric reproduction. Distinguish
 observed behavior, intended design, hypotheses, and measured results.
 
+Base new work on the GitHub default branch, currently
+`atlasroar-fabric-1-20-1-bugs`. The old version/support branches are archived tags,
+not active contribution targets; see the [branch policy](https://github.com/Atlasroar/Immersive-Weathering/wiki/Developers-Architecture).
+
 Do not import Forge-only reports as confirmed Fabric bugs. Shared code may
 justify investigation, but it does not replace a Fabric reproduction.
 
@@ -34,4 +38,4 @@ Regenerate [Reference.md](https://github.com/Atlasroar/Immersive-Weathering/wiki
 [validation](https://github.com/Atlasroar/Immersive-Weathering/wiki/Developers-Development), and state what was not verified.
 
 Maintain upstream attribution and license notices. See
-[licensing](https://github.com/Atlasroar/Immersive-Weathering/wiki/Developers-Licensing) and the root [contribution policy](https://github.com/Atlasroar/Immersive-Weathering/blob/e8a1d4f5580226d0cc1401ff5074377383db59d0/CONTRIBUTING.md).
+[licensing](https://github.com/Atlasroar/Immersive-Weathering/wiki/Developers-Licensing) and the root [contribution policy](https://github.com/Atlasroar/Immersive-Weathering/blob/6dd4d9653000a777dcc78ed7585a1bc9157ffa6e/CONTRIBUTING.md).

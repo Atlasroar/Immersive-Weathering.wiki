@@ -34,7 +34,7 @@ For a narrower Java change, start with `.\gradlew.bat :fabric:compileJava`.
 Resource/packaging changes need the Fabric build. A successful compile is not a
 gameplay reproduction or dedicated-server class-loading check.
 
-The inherited [build workflow](https://github.com/Atlasroar/Immersive-Weathering/blob/e8a1d4f5580226d0cc1401ff5074377383db59d0/.github/workflows/build.yml) still runs
+The inherited [build workflow](https://github.com/Atlasroar/Immersive-Weathering/blob/6dd4d9653000a777dcc78ed7585a1bc9157ffa6e/.github/workflows/build.yml) still runs
 the root `build` task. This wiki does not claim that CI or project inclusion has
 already been converted to Fabric-only.
 
@@ -59,6 +59,6 @@ python tools\wiki.py --check
 python -m unittest discover -s tools -p "test_*.py"
 ```
 
-The [documentation workflow](https://github.com/Atlasroar/Immersive-Weathering/blob/e8a1d4f5580226d0cc1401ff5074377383db59d0/.github/workflows/docs.yml) runs the checks
+The [documentation workflow](https://github.com/Atlasroar/Immersive-Weathering/blob/6dd4d9653000a777dcc78ed7585a1bc9157ffa6e/.github/workflows/docs.yml) runs the checks
 on pushes and pull requests independently of the Minecraft build. It does not
 launch Minecraft, validate external URLs, or prove narrative/gameplay accuracy.
