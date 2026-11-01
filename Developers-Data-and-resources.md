@@ -5,7 +5,7 @@
 ## Shipped data
 
 The main data root is
-[`data/immersive_weathering`](https://github.com/Atlasroar/Immersive-Weathering/tree/2ad55abd1c6600ea441f208da64782a2138b781b/src/main/resources/data/immersive_weathering).
+[`data/immersive_weathering`](https://github.com/Atlasroar/Immersive-Weathering/tree/c8299bff3ff6d08d4de84981d3d7d272de3dadc8/src/main/resources/data/immersive_weathering).
 Recipes, loot, tags, worldgen definitions, block growths, and fluid generators
 are separate resources. Data IDs are namespaced; file paths are part of their
 contracts. Inventories and tick-source names are in the
@@ -34,6 +34,50 @@ does not reinterpret those values, change JSON/config defaults or chances, skip
 callbacks, throttle ticks, or alter sky-tick RNG/cadence. The geometry budget is
 an implementation detail with baseline fallback, not a datapack radius limit.
 
+## Paired output placement
+
+[`BlockPair`](https://github.com/Atlasroar/Immersive-Weathering/blob/c8299bff3ff6d08d4de84981d3d7d272de3dadc8/src/main/java/com/ordana/immersive_weathering/data/block_growths/BlockPair.java)
+encodes `block` at the selected target and optional `above_block` one block
+**vertically above that target**, not along the growth face. `target_self`
+selects the owner position; otherwise the face chooses the adjacent target.
+The same production placement path handles G07's three plants, biome-specific
+double flowers, and dark-forest fence/pumpkin pairs.
+
+Before beta.3, the lower double-plant state was normalized using
+`Block.updateFromNeighbourShapes` before its upper existed. Vanilla
+`DoublePlantBlock.updateShape` consequently returned air. Independently, the upper
+was normalized at the owner position rather than its actual destination, reading
+the wrong supporting neighbor. Reintroducing either defect alone makes the
+production-class regression fail with actual air writes and missing halves.
+
+Beta.3 follows vanilla's lower-half placement approach:
+`DoublePlantBlock.copyWaterloggedFrom` prepares paired double-plant lowers without
+the premature shape normalization; normal upper preparation occurs at the real
+upper position after the lower is placed. Other paired lowers and all single
+outputs keep their existing shape/waterlogging helper. Writes remain sequential,
+lower then upper, using normal update flags; this is **not an atomic world
+transaction**. Both paired destinations must be inside build height, and the
+existing upper replacement predicate and area condition must pass before any
+write. Shipped seagrass requires a water **block** above, not merely fluid inside
+a waterlogged obstruction. No bundled JSON, chance, weight, biome restriction,
+density logic, or RNG call order changes.
+
+The upstream investigation matched open
+[Silversmith-Mods/Immersive-Weathering#458](https://github.com/Silversmith-Mods/Immersive-Weathering/issues/458).
+The inspected upstream
+[`ConfigurableBlockGrowth` at `1bcc03b6754d6840f3b3ab328744af16e06bdb9a`](https://github.com/Silversmith-Mods/Immersive-Weathering/blob/1bcc03b6754d6840f3b3ab328744af16e06bdb9a/common/src/main/java/com/ordana/immersive_weathering/data/block_growths/growths/ConfigurableBlockGrowth.java#L205-L243)
+and tall-plant definitions retain the same problematic path. Bounded branch,
+history, and PR searches found no ready upstream fix; that is not a guarantee
+about all upstream work. This correction was independently authored in the
+existing LGPL code, not copied from an external patch.
+
+The [regression harness](https://github.com/Atlasroar/Immersive-Weathering/wiki/Developers-Development#paired-growth-regression-harness) covers
+every bundled paired entry's placement. It does not certify arbitrary modded
+`above_block` combinations, custom neighbor callbacks, chunk writes, loot drops,
+or real biome dispatch; retain normal custom-block survival requirements and
+test datapack overrides in Fabric. The dated beta.2 G07 failure remains in the
+player ledger; beta.3 requires a fresh manual retest.
+
 ## Example: override weeds
 
 For Minecraft 1.20.1, create a datapack with a root `pack.mcmeta`:
@@ -48,10 +92,10 @@ For Minecraft 1.20.1, create a datapack with a root `pack.mcmeta`:
 ```
 
 Copy the shipped
-[`weeds.json`](https://github.com/Atlasroar/Immersive-Weathering/blob/2ad55abd1c6600ea441f208da64782a2138b781b/src/main/resources/data/immersive_weathering/block_growths/weeds.json)
+[`weeds.json`](https://github.com/Atlasroar/Immersive-Weathering/blob/c8299bff3ff6d08d4de84981d3d7d272de3dadc8/src/main/resources/data/immersive_weathering/block_growths/weeds.json)
 to `data\immersive_weathering\block_growths\weeds.json` in that pack and change
 only `growth_chance` to `0`. Preserve the rest of the valid definition. Override
-[`weeds_spread.json`](https://github.com/Atlasroar/Immersive-Weathering/blob/2ad55abd1c6600ea441f208da64782a2138b781b/src/main/resources/data/immersive_weathering/block_growths/weeds_spread.json)
+[`weeds_spread.json`](https://github.com/Atlasroar/Immersive-Weathering/blob/c8299bff3ff6d08d4de84981d3d7d272de3dadc8/src/main/resources/data/immersive_weathering/block_growths/weeds_spread.json)
 separately if spreading should also stop. Install the pack in the world's
 `datapacks` directory, use `/reload`, and inspect logs and effective behavior.
 

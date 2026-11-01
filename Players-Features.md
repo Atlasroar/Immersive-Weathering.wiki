@@ -48,6 +48,12 @@ vegetation, roots, or other changes under their configured conditions. Farmland
 support depends on plant type, tags, and mod integration; loamy crop placement
 has a [reported Fabric bug](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Troubleshooting).
 
+Beta.3 corrects placement of paired tall grass, large ferns, tall seagrass, and
+double flowers. Plants still need valid support and an eligible upper position;
+seagrass requires water, and solid or waterlogged obstructions are not replaced.
+Existing chance, biome, and density rules still apply. The
+[G07 retest](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Feature-testing#beta3-paired-growth-retest) remains pending in-game.
+
 Cold systems include frost/frosted variants, thin ice, icicles, and freezing
 effects. Icicles have configurable spawning and vibration-related behavior.
 Lightning can create vitrified sand and fulgurite under applicable conditions.
@@ -57,9 +63,9 @@ cold or lightning effects.
 ## Recipes and natural generators
 
 For exact crafting recipes, consult the installed pack's recipe display and the
-[shipped recipes](https://github.com/Atlasroar/Immersive-Weathering/tree/2ad55abd1c6600ea441f208da64782a2138b781b/src/main/resources/data/immersive_weathering/recipes).
+[shipped recipes](https://github.com/Atlasroar/Immersive-Weathering/tree/c8299bff3ff6d08d4de84981d3d7d272de3dadc8/src/main/resources/data/immersive_weathering/recipes).
 Natural fluid generators have separate
-[data definitions](https://github.com/Atlasroar/Immersive-Weathering/tree/2ad55abd1c6600ea441f208da64782a2138b781b/src/main/resources/data/immersive_weathering/fluid_generators);
+[data definitions](https://github.com/Atlasroar/Immersive-Weathering/tree/c8299bff3ff6d08d4de84981d3d7d272de3dadc8/src/main/resources/data/immersive_weathering/fluid_generators);
 their output depends on flow, neighboring blocks, and generator priority.
 Do not rely on older upstream wiki layouts as current instructions.
 
