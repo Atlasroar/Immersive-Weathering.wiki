@@ -27,7 +27,7 @@ Do not infer that the mod weathers arbitrary blocks from other mods.
 
 ## Standalone snow
 
-The 2.1.0 candidate adds four related mechanics without a separate snow mod:
+Beta 2.1.0-beta.1 adds four related mechanics without a separate snow mod:
 snow layers can share a cell with the 12 vanilla fences, 22 vanilla walls,
 grass, fern, tall grass, large fern, sunflower, lilac, rose bush, and peony.
 Place snow into a dry supported host, or place a supported host into partial
@@ -107,9 +107,9 @@ cold or lightning effects.
 ## Recipes and natural generators
 
 For exact crafting recipes, consult the installed pack's recipe display and the
-[shipped recipes](https://github.com/Atlasroar/Immersive-Weathering/tree/518cf264bd074380d0778d8ab7fd06c86069632b/src/main/resources/data/immersive_weathering/recipes).
+[shipped recipes](https://github.com/Atlasroar/Immersive-Weathering/tree/ac4c93bd206bec983ad6f20c256f8c9237aff549/src/main/resources/data/immersive_weathering/recipes).
 Natural fluid generators have separate
-[data definitions](https://github.com/Atlasroar/Immersive-Weathering/tree/518cf264bd074380d0778d8ab7fd06c86069632b/src/main/resources/data/immersive_weathering/fluid_generators);
+[data definitions](https://github.com/Atlasroar/Immersive-Weathering/tree/ac4c93bd206bec983ad6f20c256f8c9237aff549/src/main/resources/data/immersive_weathering/fluid_generators);
 their output depends on flow, neighboring blocks, and generator priority.
 Do not rely on older upstream wiki layouts as current instructions.
 
