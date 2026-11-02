@@ -35,7 +35,7 @@ snow (layers 1-7). Host properties and plant halves are retained. Gates, slabs,
 stairs, waterlogged hosts, block entities, and arbitrary modded blocks are not
 snow containers. Existing IW snowy masonry remains a separate, unchanged system.
 
-The unreleased **2.1.0-beta.2** follow-up expands the explicit list to **72 hosts**:
+The **2.1.0-beta.2** follow-up expands the explicit list to **72 hosts**:
 all vanilla small flowers, including torchflowers and pink petals; the seven
 tree saplings and dry mangrove propagules; red/brown mushrooms; dead bushes;
 and IW weeds, dune grass, frosty grass and frosty fern. Other crops, aquatic
@@ -121,9 +121,9 @@ cold or lightning effects.
 ## Recipes and natural generators
 
 For exact crafting recipes, consult the installed pack's recipe display and the
-[shipped recipes](https://github.com/Atlasroar/Immersive-Weathering/tree/40d0066cf8b61ac919d73cdf911f9059492818da/src/main/resources/data/immersive_weathering/recipes).
+[shipped recipes](https://github.com/Atlasroar/Immersive-Weathering/tree/ea398e2599d6474e44dee9f4935d62f1a47525fc/src/main/resources/data/immersive_weathering/recipes).
 Natural fluid generators have separate
-[data definitions](https://github.com/Atlasroar/Immersive-Weathering/tree/40d0066cf8b61ac919d73cdf911f9059492818da/src/main/resources/data/immersive_weathering/fluid_generators);
+[data definitions](https://github.com/Atlasroar/Immersive-Weathering/tree/ea398e2599d6474e44dee9f4935d62f1a47525fc/src/main/resources/data/immersive_weathering/fluid_generators);
 their output depends on flow, neighboring blocks, and generator priority.
 Do not rely on older upstream wiki layouts as current instructions.
 

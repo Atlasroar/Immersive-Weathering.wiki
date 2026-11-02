@@ -63,7 +63,7 @@ For a narrower Java change, start with `.\gradlew.bat compileJava`.
 Resource/packaging changes need the root build. A successful compile is not a
 gameplay reproduction or dedicated-server class-loading check.
 
-The [build workflow](https://github.com/Atlasroar/Immersive-Weathering/blob/40d0066cf8b61ac919d73cdf911f9059492818da/.github/workflows/build.yml) builds on maintained
+The [build workflow](https://github.com/Atlasroar/Immersive-Weathering/blob/ea398e2599d6474e44dee9f4935d62f1a47525fc/.github/workflows/build.yml) builds on maintained
 Linux/Windows runners using Java 17, checks source/artifact Fabric-only contracts,
 and uploads only the root remapped jar and sources jar.
 
@@ -106,7 +106,7 @@ python tools\wiki.py --check
 python -m unittest discover -s tools -p "test_*.py"
 ```
 
-The [documentation workflow](https://github.com/Atlasroar/Immersive-Weathering/blob/40d0066cf8b61ac919d73cdf911f9059492818da/.github/workflows/docs.yml) runs the checks
+The [documentation workflow](https://github.com/Atlasroar/Immersive-Weathering/blob/ea398e2599d6474e44dee9f4935d62f1a47525fc/.github/workflows/docs.yml) runs the checks
 on pushes and pull requests independently of the Minecraft build. It does not
 launch Minecraft, validate external URLs, or prove narrative/gameplay accuracy.
 
