@@ -5,12 +5,12 @@
 ## Upstream license
 
 This fork retains the upstream GNU Lesser General Public License, version 3,
-verbatim in [LICENSE](https://github.com/Atlasroar/Immersive-Weathering/blob/c785b739614f320b8412c3fd08d5febac98ecb1e/LICENSE). The existing file was already identical
+verbatim in [LICENSE](https://github.com/Atlasroar/Immersive-Weathering/blob/c4d9cafc943f629a971b042a75005f256245ab91/LICENSE). The existing file was already identical
 to the upstream `1.20.0-multiloader` license when this wiki was introduced; no
 relicensing or replacement of author notices was necessary.
 
 LGPLv3 incorporates GPLv3 terms with additional permissions. The unmodified
-GNU GPLv3 text is supplied in [COPYING](https://github.com/Atlasroar/Immersive-Weathering/blob/c785b739614f320b8412c3fd08d5febac98ecb1e/COPYING), obtained from
+GNU GPLv3 text is supplied in [COPYING](https://github.com/Atlasroar/Immersive-Weathering/blob/c4d9cafc943f629a971b042a75005f256245ab91/COPYING), obtained from
 [GNU's official license text](https://www.gnu.org/licenses/gpl-3.0.txt).
 These two documents provide the license terms; this guide is not legal advice.
 
@@ -20,7 +20,7 @@ from the LGPL text explaining how such grants work.
 
 ## Third-party material
 
-[ATTRIBUTIONS](https://github.com/Atlasroar/Immersive-Weathering/blob/c785b739614f320b8412c3fd08d5febac98ecb1e/ATTRIBUTIONS) credits InspectorJ's icicle cracking sounds
+[ATTRIBUTIONS](https://github.com/Atlasroar/Immersive-Weathering/blob/c4d9cafc943f629a971b042a75005f256245ab91/ATTRIBUTIONS) credits InspectorJ's icicle cracking sounds
 and identifies their CC BY 3.0 license. Retain that notice and its source/license
 links. Do not assume every external asset inherits the code's LGPL license.
 
@@ -34,11 +34,11 @@ the author and distribution pages confirm intended LGPLv3. The user selected
 use of those project assets under that intended license. No CC0 license is
 invented and third-party rights are not reassigned.
 
-[sandstorm-NOTICE.txt](https://github.com/Atlasroar/Immersive-Weathering/blob/c785b739614f320b8412c3fd08d5febac98ecb1e/src/main/resources/sandstorm-NOTICE.txt) records
+[sandstorm-NOTICE.txt](https://github.com/Atlasroar/Immersive-Weathering/blob/c4d9cafc943f629a971b042a75005f256245ab91/src/main/resources/sandstorm-NOTICE.txt) records
 the original author/source, feature commit, source paths, 2026-11-02 modification
 date, adaptations and limitations. Three PNG dust sprites and nine Ogg wind
 files are byte-identical to the pin; the particle JSON changes namespace.
-[The resource guard](https://github.com/Atlasroar/Immersive-Weathering/blob/c785b739614f320b8412c3fd08d5febac98ecb1e/tools/sandstorm_resources.py) stores/checks all
+[The resource guard](https://github.com/Atlasroar/Immersive-Weathering/blob/c4d9cafc943f629a971b042a75005f256245ab91/tools/sandstorm_resources.py) stores/checks all
 twelve original SHA-256 values, registration/subtitle inventory and notice,
 including the remapped and sources artifacts. Modified Java/resources and notices
 are included in the corresponding sources jar; existing LICENSE, COPYING and

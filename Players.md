@@ -18,4 +18,5 @@ in different packs.
 Version 2.4.0's [sand sharing/rain erosion](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Features#sand-piles) and
 [thunder fire suppression](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Configuration#standalone-fire) are separate from
 published 2.3.0; see [SP01-SP08](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Feature-testing#sand-and-thunder).
-Their manual verdicts remain **Not run**.
+The tester reported **SP01-SP07 Pass; SP08 Not applicable** on 2026-11-02.
+See the dated ledger rather than the reusable checklist's blank template cells.

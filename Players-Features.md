@@ -109,7 +109,9 @@ weather and snowfall preserve sand. Biomes in either
 are exempt, even if a datapack makes one rainy; temperature alone grants no
 exemption. Erosion depends on `randomTickSpeed`; storm deposition does not.
 See [sand controls](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Configuration#sand-piles) and
-[SP01-SP08](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Feature-testing#sand-and-thunder), all **Not run**.
+[SP01-SP08](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Feature-testing#sand-and-thunder). On 2026-11-02 the tester
+reported **SP01-SP07 Pass; SP08 Not applicable**, at test-ID level without
+itemized variant notes. This does not establish a multiplayer/coexistence pass.
 
 ## Standalone fire
 
@@ -267,9 +269,9 @@ cold or lightning effects.
 ## Recipes and natural generators
 
 For exact crafting recipes, consult the installed pack's recipe display and the
-[shipped recipes](https://github.com/Atlasroar/Immersive-Weathering/tree/c785b739614f320b8412c3fd08d5febac98ecb1e/src/main/resources/data/immersive_weathering/recipes).
+[shipped recipes](https://github.com/Atlasroar/Immersive-Weathering/tree/c4d9cafc943f629a971b042a75005f256245ab91/src/main/resources/data/immersive_weathering/recipes).
 Natural fluid generators have separate
-[data definitions](https://github.com/Atlasroar/Immersive-Weathering/tree/c785b739614f320b8412c3fd08d5febac98ecb1e/src/main/resources/data/immersive_weathering/fluid_generators);
+[data definitions](https://github.com/Atlasroar/Immersive-Weathering/tree/c4d9cafc943f629a971b042a75005f256245ab91/src/main/resources/data/immersive_weathering/fluid_generators);
 their output depends on flow, neighboring blocks, and generator priority.
 Do not rely on older upstream wiki layouts as current instructions.
 
