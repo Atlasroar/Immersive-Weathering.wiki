@@ -7,6 +7,8 @@
 | [Architecture map](https://github.com/Atlasroar/Immersive-Weathering/wiki/Developers-Architecture) | Startup, source ownership, dispatch paths, and client/server boundaries |
 | [Moonlight dependency](https://github.com/Atlasroar/Immersive-Weathering/wiki/Developers-Moonlight) | Required APIs, feature consumers, and Fabric-only migration boundaries |
 | [Development](https://github.com/Atlasroar/Immersive-Weathering/wiki/Developers-Development) | Build, runtime setup, and validation |
+| [In-game feature test sheet](https://github.com/Atlasroar/Immersive-Weathering/wiki/Developers-Feature-testing) | Version-neutral fixtures, replication steps and expected behavior by feature |
+| [Test results](https://github.com/Atlasroar/Immersive-Weathering/wiki/Developers-Test-results) | Per-case outcomes, summary counts, tested versions and evidence limits |
 | [Data and generated resources](https://github.com/Atlasroar/Immersive-Weathering/wiki/Developers-Data-and-resources) | Growth/fluid definitions, predicates, packs, and reloads |
 | [Adding features and fixing bugs](https://github.com/Atlasroar/Immersive-Weathering/wiki/Developers-Contributing) | Relevant surfaces, state safety, and reproduction discipline |
 | [Generated reference](https://github.com/Atlasroar/Immersive-Weathering/wiki/Developers-Reference) | Actual versions, entrypoints, mixins, settings, API imports, and data inventory |
