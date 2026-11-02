@@ -63,7 +63,7 @@ For a narrower Java change, start with `.\gradlew.bat compileJava`.
 Resource/packaging changes need the root build. A successful compile is not a
 gameplay reproduction or dedicated-server class-loading check.
 
-The [build workflow](https://github.com/Atlasroar/Immersive-Weathering/blob/ea398e2599d6474e44dee9f4935d62f1a47525fc/.github/workflows/build.yml) builds on maintained
+The [build workflow](https://github.com/Atlasroar/Immersive-Weathering/blob/4359bd099809712f05eaee586c07444e57783c7a/.github/workflows/build.yml) builds on maintained
 Linux/Windows runners using Java 17, checks source/artifact Fabric-only contracts,
 and uploads only the root remapped jar and sources jar.
 
@@ -106,7 +106,7 @@ python tools\wiki.py --check
 python -m unittest discover -s tools -p "test_*.py"
 ```
 
-The [documentation workflow](https://github.com/Atlasroar/Immersive-Weathering/blob/ea398e2599d6474e44dee9f4935d62f1a47525fc/.github/workflows/docs.yml) runs the checks
+The [documentation workflow](https://github.com/Atlasroar/Immersive-Weathering/blob/4359bd099809712f05eaee586c07444e57783c7a/.github/workflows/docs.yml) runs the checks
 on pushes and pull requests independently of the Minecraft build. It does not
 launch Minecraft, validate external URLs, or prove narrative/gameplay accuracy.
 
@@ -192,8 +192,10 @@ dependencies) allowed a real client resource bake and integrated-world startup,
 with config sync and 78 growth/14 fluid-generator definitions. Model baking
 caught bamboo's directional side-model naming, subsequently corrected in the
 generator. Observed player actions during the development launches are not an agent-controlled
-acceptance reproduction. Visual correctness, Sodium, alternate packs, multiplayer
-sync and N01-N14 remain explicitly pending in the
+acceptance reproduction. On November 1, after the 2.1.0-beta.2 deployment, the
+tester reported **N01-N11 Pass**, including the combined visual/synchronization
+row. These are user-reported results without a new per-control or mod/resource-pack
+inventory, not independent engine acceptance. **N12-N14 remain unreported** in the
 [manual sheet](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Feature-testing#standalone-snow-candidate-retest).
 Do not modify an external profile or accept an EULA to make a smoke command pass.
 
