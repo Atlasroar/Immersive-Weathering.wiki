@@ -38,4 +38,4 @@ Regenerate [Reference.md](https://github.com/Atlasroar/Immersive-Weathering/wiki
 [validation](https://github.com/Atlasroar/Immersive-Weathering/wiki/Developers-Development), and state what was not verified.
 
 Maintain upstream attribution and license notices. See
-[licensing](https://github.com/Atlasroar/Immersive-Weathering/wiki/Developers-Licensing) and the root [contribution policy](https://github.com/Atlasroar/Immersive-Weathering/blob/47080ee8a20b3319fce061cb5283384c3d2afd18/CONTRIBUTING.md).
+[licensing](https://github.com/Atlasroar/Immersive-Weathering/wiki/Developers-Licensing) and the root [contribution policy](https://github.com/Atlasroar/Immersive-Weathering/blob/e0fcf8728f97334b5afe7c58b8a65217c7ea2a25/CONTRIBUTING.md).

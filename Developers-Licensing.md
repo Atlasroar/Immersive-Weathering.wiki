@@ -5,12 +5,12 @@
 ## Upstream license
 
 This fork retains the upstream GNU Lesser General Public License, version 3,
-verbatim in [LICENSE](https://github.com/Atlasroar/Immersive-Weathering/blob/47080ee8a20b3319fce061cb5283384c3d2afd18/LICENSE). The existing file was already identical
+verbatim in [LICENSE](https://github.com/Atlasroar/Immersive-Weathering/blob/e0fcf8728f97334b5afe7c58b8a65217c7ea2a25/LICENSE). The existing file was already identical
 to the upstream `1.20.0-multiloader` license when this wiki was introduced; no
 relicensing or replacement of author notices was necessary.
 
 LGPLv3 incorporates GPLv3 terms with additional permissions. The unmodified
-GNU GPLv3 text is supplied in [COPYING](https://github.com/Atlasroar/Immersive-Weathering/blob/47080ee8a20b3319fce061cb5283384c3d2afd18/COPYING), obtained from
+GNU GPLv3 text is supplied in [COPYING](https://github.com/Atlasroar/Immersive-Weathering/blob/e0fcf8728f97334b5afe7c58b8a65217c7ea2a25/COPYING), obtained from
 [GNU's official license text](https://www.gnu.org/licenses/gpl-3.0.txt).
 These two documents provide the license terms; this guide is not legal advice.
 
@@ -20,9 +20,37 @@ from the LGPL text explaining how such grants work.
 
 ## Third-party material
 
-[ATTRIBUTIONS](https://github.com/Atlasroar/Immersive-Weathering/blob/47080ee8a20b3319fce061cb5283384c3d2afd18/ATTRIBUTIONS) credits InspectorJ's icicle cracking sounds
+[ATTRIBUTIONS](https://github.com/Atlasroar/Immersive-Weathering/blob/e0fcf8728f97334b5afe7c58b8a65217c7ea2a25/ATTRIBUTIONS) credits InspectorJ's icicle cracking sounds
 and identifies their CC BY 3.0 license. Retain that notice and its source/license
 links. Do not assume every external asset inherits the code's LGPL license.
+
+## Scorchful sandstorm adaptation
+
+The 2.3.0 storm integration pins
+[TheDeathlyCow/Scorchful d74712e9b5fc4348aa8ad9c417ce938daf8bc0a1](https://github.com/TheDeathlyCow/scorchful/tree/d74712e9b5fc4348aa8ad9c417ce938daf8bc0a1),
+not a moving branch. Its root LICENSE is LGPLv3; its pinned manifest's ARR value
+is stale according to the integrating maintainer's explicit clarification that
+the author and distribution pages confirm intended LGPLv3. The user selected
+use of those project assets under that intended license. No CC0 license is
+invented and third-party rights are not reassigned.
+
+[sandstorm-NOTICE.txt](https://github.com/Atlasroar/Immersive-Weathering/blob/e0fcf8728f97334b5afe7c58b8a65217c7ea2a25/src/main/resources/sandstorm-NOTICE.txt) records
+the original author/source, feature commit, source paths, 2026-11-02 modification
+date, adaptations and limitations. Three PNG dust sprites and nine Ogg wind
+files are byte-identical to the pin; the particle JSON changes namespace.
+[The resource guard](https://github.com/Atlasroar/Immersive-Weathering/blob/e0fcf8728f97334b5afe7c58b8a65217c7ea2a25/tools/sandstorm_resources.py) stores/checks all
+twelve original SHA-256 values, registration/subtitle inventory and notice,
+including the remapped and sources artifacts. Modified Java/resources and notices
+are included in the corresponding sources jar; existing LICENSE, COPYING and
+the original InspectorJ attribution are retained unchanged, with the new
+provenance **appended** to ATTRIBUTIONS.
+
+Pinned source has no per-file third-party wind mapping. Later upstream CREDITS
+mentions Pixabay generally and a Wagna sandfall (CC0), but does not map these
+nine wind files to either. Preserve that provenance limit: do not label these
+winds Wagna/CC0 or assert that all external audio automatically inherits the
+code license. Retain any additional verified applicable notice if discovered.
+No unrelated Scorchful armor, banner, cauldron or worldgen assets are imported.
 
 ## Distribution checklist
 
