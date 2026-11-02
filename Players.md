@@ -5,7 +5,7 @@
 | Guide | Contents |
 | --- | --- |
 | [Getting started](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Getting-started) | Fabric installation, required dependencies, multiplayer, and backups |
-| [Features and interactions](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Features) | Weathering, leaf piles, bark, soils, frost, and practical controls |
+| [Features and interactions](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Features) | Weathering, leaf piles, bark, soils, frost, sand piles, fire and practical controls |
 | [In-game feature test sheet](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Feature-testing) | Source-backed setups, expected results, controls, and a stone-brick comparison matrix |
 | [Configuration](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Configuration) | Client versus simulation settings, leaf blacklists, and datapacks |
 | [Troubleshooting](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Troubleshooting) | Known Fabric reports, safe workarounds, and useful bug-report information |
@@ -14,3 +14,8 @@ This fork targets Minecraft 1.20.1 on Fabric. Some systems have reported bugs;
 read troubleshooting before depending on them in an existing world. Modpacks
 can override settings, tags, and recipes, so the same mod may behave differently
 in different packs.
+
+Version 2.4.0's [sand sharing/rain erosion](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Features#sand-piles) and
+[thunder fire suppression](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Configuration#standalone-fire) are separate from
+published 2.3.0; see [SP01-SP08](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Feature-testing#sand-and-thunder).
+Their manual verdicts remain **Not run**.

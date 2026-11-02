@@ -5,7 +5,7 @@
 ## Shipped data
 
 The main data root is
-[`data/immersive_weathering`](https://github.com/Atlasroar/Immersive-Weathering/tree/f8d1a1ba83d5189a59ad3c9bed968ea548efde42/src/main/resources/data/immersive_weathering).
+[`data/immersive_weathering`](https://github.com/Atlasroar/Immersive-Weathering/tree/c785b739614f320b8412c3fd08d5febac98ecb1e/src/main/resources/data/immersive_weathering).
 Recipes, loot, tags, worldgen definitions, block growths, and fluid generators
 are separate resources. Data IDs are namespaced; file paths are part of their
 contracts. Inventories and tick-source names are in the
@@ -36,7 +36,7 @@ an implementation detail with baseline fallback, not a datapack radius limit.
 
 ## Paired output placement
 
-[`BlockPair`](https://github.com/Atlasroar/Immersive-Weathering/blob/f8d1a1ba83d5189a59ad3c9bed968ea548efde42/src/main/java/com/ordana/immersive_weathering/data/block_growths/BlockPair.java)
+[`BlockPair`](https://github.com/Atlasroar/Immersive-Weathering/blob/c785b739614f320b8412c3fd08d5febac98ecb1e/src/main/java/com/ordana/immersive_weathering/data/block_growths/BlockPair.java)
 encodes `block` at the selected target and optional `above_block` one block
 **vertically above that target**, not along the growth face. `target_self`
 selects the owner position; otherwise the face chooses the adjacent target.
@@ -92,10 +92,10 @@ For Minecraft 1.20.1, create a datapack with a root `pack.mcmeta`:
 ```
 
 Copy the shipped
-[`weeds.json`](https://github.com/Atlasroar/Immersive-Weathering/blob/f8d1a1ba83d5189a59ad3c9bed968ea548efde42/src/main/resources/data/immersive_weathering/block_growths/weeds.json)
+[`weeds.json`](https://github.com/Atlasroar/Immersive-Weathering/blob/c785b739614f320b8412c3fd08d5febac98ecb1e/src/main/resources/data/immersive_weathering/block_growths/weeds.json)
 to `data\immersive_weathering\block_growths\weeds.json` in that pack and change
 only `growth_chance` to `0`. Preserve the rest of the valid definition. Override
-[`weeds_spread.json`](https://github.com/Atlasroar/Immersive-Weathering/blob/f8d1a1ba83d5189a59ad3c9bed968ea548efde42/src/main/resources/data/immersive_weathering/block_growths/weeds_spread.json)
+[`weeds_spread.json`](https://github.com/Atlasroar/Immersive-Weathering/blob/c785b739614f320b8412c3fd08d5febac98ecb1e/src/main/resources/data/immersive_weathering/block_growths/weeds_spread.json)
 separately if spreading should also stop. Install the pack in the world's
 `datapacks` directory, use `/reload`, and inspect logs and effective behavior.
 
@@ -145,6 +145,30 @@ Common `snow.*` settings are not datapack growth definitions. Extra accumulation
 uses only vanilla's sampled server chunk hook, not a second block-growth entry.
 The [configuration contract](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Configuration#standalone-snow) explains
 the bounded column cap and gamerule-1 sentinel. Existing growths remain independent.
+
+## Sand-cover resources (2.4.0)
+
+`tools/sand_resources.py` generates the two sand colors for the explicit
+13-host inventory: 26 multipart blockstates, 16 cover models using vanilla
+sand/red-sand textures, and five append-only host semantic tags. It shares
+native host/model helpers with `tools/snow_resources.py`; existing snow output
+is unchanged. After intentional changes run:
+
+```powershell
+python tools\sand_resources.py
+python tools\sand_resources.py --check
+python tools\snow_resources.py --check
+```
+
+Vanilla fence/tool tags reference IW's sand-host tags without replacing other
+entries. Native host and existing IW sand loot tables are evaluated with the
+real player/tool context; no duplicated host loot JSON or new binary asset is
+needed. Sand cover schemas are registered in Java, not enabled by merely adding
+a modded plant to a tag. Both `regular_sandstorms` and `red_sandstorms` biome
+tags also exempt piles from rain erosion, including rainy tagged biomes.
+This intentionally differs from dry-biome storm classification. The legacy
+`has_sandstorm` tag is not that exemption. Datapacks can change the tags through
+normal `/reload`; they cannot change the weather-only config cap.
 
 ## Generated resources
 
