@@ -65,7 +65,7 @@ For a narrower Java change, start with `.\gradlew.bat compileJava`.
 Resource/packaging changes need the root build. A successful compile is not a
 gameplay reproduction or dedicated-server class-loading check.
 
-The [build workflow](https://github.com/Atlasroar/Immersive-Weathering/blob/af10c522ce6fc26543fbef7e008820fd15679b55/.github/workflows/build.yml) builds on maintained
+The [build workflow](https://github.com/Atlasroar/Immersive-Weathering/blob/47080ee8a20b3319fce061cb5283384c3d2afd18/.github/workflows/build.yml) builds on maintained
 Linux/Windows runners using Java 17, checks source/artifact Fabric-only contracts,
 and uploads only the root remapped jar and sources jar.
 
@@ -108,7 +108,7 @@ python tools\wiki.py --check
 python -m unittest discover -s tools -p "test_*.py"
 ```
 
-The [documentation workflow](https://github.com/Atlasroar/Immersive-Weathering/blob/af10c522ce6fc26543fbef7e008820fd15679b55/.github/workflows/docs.yml) runs the checks
+The [documentation workflow](https://github.com/Atlasroar/Immersive-Weathering/blob/47080ee8a20b3319fce061cb5283384c3d2afd18/.github/workflows/docs.yml) runs the checks
 on pushes and pull requests independently of the Minecraft build. It does not
 launch Minecraft, validate external URLs, or prove narrative/gameplay accuracy.
 
@@ -130,7 +130,8 @@ gameplay. Its test-only bridge supplies access to private vanilla fire queries
 and applies production grass rules; it is not shipped in the jar. Development
 server `runServer --args="--initSettings nogui"` can check initialization and
 Mixin loading without accepting the EULA or opening a world. Neither check
-replaces the [unrun manual F01-F06 run checklist](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Feature-testing#standalone-fire).
+replaces the [manual F01-F06 run checklist](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Feature-testing#standalone-fire);
+the tester's broad 2.2.0 pass does not itemize its variants.
 No external profile/world or published 2.1.0 artifact is changed by these tasks.
 
 ## Snow mechanics harness
