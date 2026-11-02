@@ -2,13 +2,51 @@
 
 [Wiki home](https://github.com/Atlasroar/Immersive-Weathering/wiki/Home) | [Players](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players) | [Developers](https://github.com/Atlasroar/Immersive-Weathering/wiki/Developers)
 
-**Target:** Immersive Weathering **2.4.0**, Minecraft **1.20.1**, Fabric.
+**Target:** Immersive Weathering **2.5.0**, Minecraft **1.20.1**, Fabric.
 The latest recorded snow round below is **2.1.0-beta.2**, not a new stable-version pass.
 This is a source-backed manual acceptance checklist with a dated user-reported
 results ledger below. The detailed tables remain a **reusable blank checklist**:
 their `Not run` cells are template defaults, not the current test-round verdicts.
 Use the dated ledger for recorded outcomes.
 Datapacks, configuration, other mods, and later releases can change expectations.
+
+## Freezing wind and thunder snowstorms
+
+**2.5.0 release target; FW01-FW08 are all Not run.** Earlier SP01-SP07
+Pass/SP08 N/A, ST01-ST08 Not run and older snow/fire records below are unchanged.
+Use `immersive_weathering-2.5.0.jar` from the verified release when available;
+record merged source/release tag, binary SHA-256, dependencies and server/client
+configs. Source version or deployment alone is not a manual pass. The published
+2.4.0 binary predates this work and its historical test ledger below is unchanged.
+Do not install sources/dev jars, launch an external profile automatically, or
+equate native fixtures/build output with gameplay, visual or audio acceptance.
+
+Use an intentionally disposable/backed-up cheats-enabled world. Record and
+restore weather/daylight/mobGriefing/snowAccumulationHeight/randomTickSpeed and
+configs; only alter a named small test area. No commands here have been run by
+the implementation. To isolate block/contact behavior from probabilistic
+spawning, `/summon immersive_weathering:freezing_wind ~3 ~ ~` creates a short-lived
+gust east of the tester. Clear obstacles for its 2x2 volume and westward path;
+use standing and wall fixtures on separate lanes. Natural spawning still needs
+its own measured tests, not only `/summon`.
+When retesting older SP/fire scenarios on 2.5.0, temporarily
+disable `freezing_wind.enabled` to isolate the old thunder-only fire rule from
+the new independent gust extinguishing; record and restore that control.
+
+| Case | Setup and controls | Required observation | Manual verdict |
+| --- | --- | --- | --- |
+| FW01 | Compare exposed low hot/plains/cold biomes at midnight, and the same base-temperature biome below/at Y100. Record many per-chunk attempts and effective config; use base/bonuses=0 and then a deterministic 1 for isolated negative/positive controls, restoring defaults afterward. Compare clear noon/night and non-natural dimensions. | Ambient gusts only at night, all biomes eligible, colder/altitude independently increase measured probability; no spawn through roofs/outside build limits or forced chunks. Two successes/dimension/20 ticks and 32-live cap are maxima, not guaranteed rates. | Not run |
+| FW02 | Summon into open lane, then behind a full wall and beside a step/eave. Observe five-second-scale lifetime and movement with block coordinates; test pig/player, spectator, iron golem, ravager, warden and elytra flight. | 2x2 gust, west one block per ten ticks (not per tick), 80-140 tick lifespan, collision climbing; push plus 60-tick Slowness I every five ticks, no through-wall hit. Heavy tag/spectators excluded; stronger elytra push. No new temperature/freeze ticks/damage/hearts. | Not run |
+| FW03 | Ordinary/soul standing torches and each wall facing; fire/soul fire, every candle count/candle cake, lit ordinary/soul campfire including waterlogged native states. Include lit furnace, lantern, redstone torch/lamp controls. Relight with flint/charge/held torch in Survival and Creative, then break/pick unlit variants. | Applicable flames go out; torches remain unlit/no light/no flame animation with exact soul/normal identity and wall facing, native survival/support updates. Relighting restores matching vanilla state; Survival one durability/charge, no held-torch consumption; correct vanilla torch loot/pick. Machines/lanterns/redstone unchanged. | Not run |
+| FW04 | Source pool, flowing water, waterlogged fence/slab, stacked water and nearby bright light; compare existing thin-ice cracking/melting. Put empty underside cells below stone, wood, glass, leaves, slab and invalid supports, with a chest/flower occupying other cells. Temporarily use icicle chance=1; restore. | Only native-surviving surface sources freeze to existing thin ice. No flow/waterlogged replacement. Icicles form on any geometrically valid support; not occupied/unsupported cells or through walls. Existing ice/icicle physics remain. | Not run |
+| FW05 | Independently toggle wind enabled, extinguish, freeze_water, icicle chance0, disable_icicles, slow_ticks0 and mobGriefing=false. Set spawn_budget/live_cap0, low caps, then restore. Unload/reload a gust chunk, change dimension, save/reopen, restart server. | Wind disable removes live gusts, zero caps stop natural spawns, zero effect controls respected. mobGriefing stops all gust block changes but not contact push/Slowness. No orphaned saved gusts/stale budget leak or loss of existing unlit/ice/icicle blocks. | Not run |
+| FW06 | Cold native snow-precipitation biome during daytime thunder; compare rain-only, clear, hot thunder, roof, night and biome/height boundaries. Compare bonus0/1/3, snow accumulation off, cap1/4/8 and snowAccumulationHeight0/1/3; supported dry hosts and wet/occupied cells. | Storm only cold thunder; daytime gusts and additive bonus. Snow uses one existing sampled deposition authority, obeys light/support/host/cap/gamerule and never trims piles or adds a competing whole-chunk loop. Ordinary first snowfall/thunder behavior remains with storm disabled/bonus0. | Not run |
+| FW07 | Independently toggle snowstorm particles/fog/clouds/sounds, All/Decreased/Minimal particles, range0/default/max and rarity, Weather volume0/subtitles, underwater/lava/powder-snow, blindness/darkness/thick fog, short render distance, indoor shelter and biome edge. Disconnect, change worlds/dimensions, clear/restart storm and F3+T. | Original six swirl frames/shared upstream white grains render without missing resources; guarded blended fog never extends stronger native fog/view distance. Cloud control independent; bounded loaded scan; native particle setting honored; intermittent existing IW audio, not new recordings/stale timers. | Not run |
+| FW08 | Matching dedicated server and two clients, save/reopen unlit wall torches and storm deposits, datapack wind_heavy reload, optional Immersive Storms coexistence in a separate disposable setup. Retest SP/ST and snow/fire controls without overwriting their historical verdicts. | Server authority/client agreement; no missing entity factory/renderer/resources on dedicated server. Immersive Storms owns snowstorm presentation without disabling IW gameplay or duplicate IW storm fog/audio. Optional setup absent is N/A, not a compatibility pass. | Not run |
+
+Probabilistic observations need counted trials, not a promise of gusts in a
+short wait. Restore all changed settings and delete only fixtures created for
+this round. Record each variant using the [result record](#return-results-by-test-id).
 
 ## Sand and thunder
 
@@ -99,7 +137,7 @@ pass from native fixtures, compilation or a title-screen initialization.
 
 **2.3.0 sandstorm integration; ST01-ST08 are all Not run.** The broad
 reported 2.2.0 fire pass and earlier snow ledger below are preserved and do not
-cover these storms. For this release's retest use the remapped 2.4.0 jar and
+cover these storms. For the current retest use the remapped 2.5.0 jar and
 record its merged source commit, not an earlier release's artifact. Source version alone does not establish
 publication. Do not overwrite historical release assets or an external profile.
 Record source/jar SHA, dependencies, effective config, packs, biome, weather,
@@ -179,7 +217,7 @@ These are runnable acceptance instructions, not a claim that the immutable
 acceptance. Automated fixtures and hook checks
 are described in the [fire harness](https://github.com/Atlasroar/Immersive-Weathering/wiki/Developers-Development#fire-mechanics-harness).
 Use a new disposable Creative flat world with cheats, the remapped target-version
-jar (2.4.0 for current checks) and
+jar (2.5.0 for current checks) and
 matching server/client dependencies. Back up the instance configuration first.
 Record the release/source SHA, jar SHA-256, server config, gamerules, difficulty,
 weather, biome, trial count and singleplayer/dedicated-client setup.
@@ -513,9 +551,9 @@ event, distance, listener setting, or exact causal path.
 reported that axes replaced it in 1.20.1. Their axe observations and overall
 pass verdicts are preserved. However, this fork still registers
 `immersive_weathering:steel_wool` in
-[ModItems](https://github.com/Atlasroar/Immersive-Weathering/blob/c4d9cafc943f629a971b042a75005f256245ab91/src/main/java/com/ordana/immersive_weathering/reg/ModItems.java)
+[ModItems](https://github.com/Atlasroar/Immersive-Weathering/blob/79ea0445a05ec237948b225cfb871e9f05f979dd/src/main/java/com/ordana/immersive_weathering/reg/ModItems.java)
 and retains its interaction path in
-[ModEvents](https://github.com/Atlasroar/Immersive-Weathering/blob/c4d9cafc943f629a971b042a75005f256245ab91/src/main/java/com/ordana/immersive_weathering/events/ModEvents.java).
+[ModEvents](https://github.com/Atlasroar/Immersive-Weathering/blob/79ea0445a05ec237948b225cfb871e9f05f979dd/src/main/java/com/ordana/immersive_weathering/events/ModEvents.java).
 The claim of removal/replacement is therefore **not confirmed for this build**.
 Steel-wool acquisition/use and exact axe coverage remain unresolved; the report
 does not validate absent steel-wool interactions.
@@ -662,8 +700,8 @@ cracking, tool conversion, or a different growth. That report was closed after
 the November 1 tester confirmation above; the performance beta did not claim
 a separate rate fix.
 Authoritative variant maps:
-[Mossable](https://github.com/Atlasroar/Immersive-Weathering/blob/c4d9cafc943f629a971b042a75005f256245ab91/src/main/java/com/ordana/immersive_weathering/blocks/mossy/Mossable.java)
-and [Crackable](https://github.com/Atlasroar/Immersive-Weathering/blob/c4d9cafc943f629a971b042a75005f256245ab91/src/main/java/com/ordana/immersive_weathering/blocks/cracked/Crackable.java).
+[Mossable](https://github.com/Atlasroar/Immersive-Weathering/blob/79ea0445a05ec237948b225cfb871e9f05f979dd/src/main/java/com/ordana/immersive_weathering/blocks/mossy/Mossable.java)
+and [Crackable](https://github.com/Atlasroar/Immersive-Weathering/blob/79ea0445a05ec237948b225cfb871e9f05f979dd/src/main/java/com/ordana/immersive_weathering/blocks/cracked/Crackable.java).
 
 ## T: trees, piles, ivy, and azalea
 
@@ -737,7 +775,7 @@ For each row, record a vegetation result and, where present, a sapling result.
 | Desert / badlands / eroded badlands | Grass, dune grass, dead bush | No separate rule for these three |
 | Wooded badlands / savanna / savanna plateau / windswept savanna | Grass, dune grass, dead bush | Acacia |
 
-The [shipped growth definitions](https://github.com/Atlasroar/Immersive-Weathering/tree/c4d9cafc943f629a971b042a75005f256245ab91/src/main/resources/data/immersive_weathering/block_growths)
+The [shipped growth definitions](https://github.com/Atlasroar/Immersive-Weathering/tree/79ea0445a05ec237948b225cfb871e9f05f979dd/src/main/resources/data/immersive_weathering/block_growths)
 are authoritative for exact owners, biome lists, replacement predicates, output
 weights, density checks, and chances. The base and biome-specific rules can both
 apply; disabling just one grass rule does not necessarily remove all grass.
@@ -761,7 +799,7 @@ apply; disabling just one grass rule does not necessarily remove all grass.
 | C13 | Put a multi-layer sand pile over a supported sandable block. Separately test ordinary/red sandstone ledges with air directly below and a landing floor underneath. | The ordinary sand-layer seeping rule can thin piles with more than one layer while making the block below sandy. Sandstone/red sandstone generate their matching layers below into eligible air. Do not assume every red layer has the same seeping rule. | Not run |
 
 **Vibration discrepancy, not yet reproduced in game:** the inspected
-[icicle listener](https://github.com/Atlasroar/Immersive-Weathering/blob/c4d9cafc943f629a971b042a75005f256245ab91/src/main/java/com/ordana/immersive_weathering/entities/IcicleBlockEntity.java)
+[icicle listener](https://github.com/Atlasroar/Immersive-Weathering/blob/79ea0445a05ec237948b225cfb871e9f05f979dd/src/main/java/com/ordana/immersive_weathering/entities/IcicleBlockEntity.java)
 looks up volume using `context.affectedState()` in a map keyed by `GameEvent`,
 rather than using the event. This suggests vibration-only falling may not
 trigger. Ordinary footsteps are not in its explicit event-volume table either.
@@ -770,7 +808,7 @@ do not try to compensate with a larger random-tick speed. Recreate the icicle
 after changing the reaction flag: listener radius is captured at construction.
 
 **Food/config caveat:** the inspected
-[icicle food definition](https://github.com/Atlasroar/Immersive-Weathering/blob/c4d9cafc943f629a971b042a75005f256245ab91/src/main/java/com/ordana/immersive_weathering/reg/ModFoods.java)
+[icicle food definition](https://github.com/Atlasroar/Immersive-Weathering/blob/79ea0445a05ec237948b225cfb871e9f05f979dd/src/main/java/com/ordana/immersive_weathering/reg/ModFoods.java)
 unconditionally includes 80 game ticks of Fire Resistance. Do not assume the
 separate `icicle_fire_resistance` flag is a verified working gate. Likewise,
 the inspected brick-repair handler does not check the setting named
@@ -825,8 +863,8 @@ retest unexpected results without accelerated magma growth.
 | R13 | Bring water into contact with `nulch_block[molten=true]`. | Nulch becomes `molten=false`; water is the trigger, nulch the target. | Not run |
 | R14 | Bring lava into contact with sand/red sand in the sand tag. | The contacted sand target becomes vitrified sand, without needing lightning. | Not run |
 
-Exact [fluid-generator JSON](https://github.com/Atlasroar/Immersive-Weathering/tree/c4d9cafc943f629a971b042a75005f256245ab91/src/main/resources/data/immersive_weathering/fluid_generators)
-and [adjacency interpretation](https://github.com/Atlasroar/Immersive-Weathering/blob/c4d9cafc943f629a971b042a75005f256245ab91/src/main/java/com/ordana/immersive_weathering/data/fluid_generators/SelfFluidGenerator.java)
+Exact [fluid-generator JSON](https://github.com/Atlasroar/Immersive-Weathering/tree/79ea0445a05ec237948b225cfb871e9f05f979dd/src/main/resources/data/immersive_weathering/fluid_generators)
+and [adjacency interpretation](https://github.com/Atlasroar/Immersive-Weathering/blob/79ea0445a05ec237948b225cfb871e9f05f979dd/src/main/java/com/ordana/immersive_weathering/data/fluid_generators/SelfFluidGenerator.java)
 are the reference if a rig gives an unexpected result.
 
 ## Q: crafting, presentation, configuration, and regressions
@@ -844,8 +882,8 @@ are the reference if a rig gives an unexpected result.
 | Q09 | Observe the same bounded small growth plots at rate 3 and 1000; save, quit, reopen, leave/re-enter chunks, and change dimension. Inspect logs each time. | No new exceptions, lost blocks, stale growth behavior, or persistent falling-entity buildup. Acceleration may cause lag; this is stability evidence, not a TPS/MSPT benchmark or proof that rates match an older release. | Not run |
 
 Worldgen eligibility is registered in
-[ModFeatures](https://github.com/Atlasroar/Immersive-Weathering/blob/c4d9cafc943f629a971b042a75005f256245ab91/src/main/java/com/ordana/immersive_weathering/reg/ModFeatures.java);
-[biome tags](https://github.com/Atlasroar/Immersive-Weathering/tree/c4d9cafc943f629a971b042a75005f256245ab91/src/main/resources/data/immersive_weathering/tags/worldgen/biome)
+[ModFeatures](https://github.com/Atlasroar/Immersive-Weathering/blob/79ea0445a05ec237948b225cfb871e9f05f979dd/src/main/java/com/ordana/immersive_weathering/reg/ModFeatures.java);
+[biome tags](https://github.com/Atlasroar/Immersive-Weathering/tree/79ea0445a05ec237948b225cfb871e9f05f979dd/src/main/resources/data/immersive_weathering/tags/worldgen/biome)
 and configured/placed features determine actual sites. Use the
 [configuration guide](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Configuration) and
 [generated reference](https://github.com/Atlasroar/Immersive-Weathering/wiki/Developers-Reference) for settings/defaults,
