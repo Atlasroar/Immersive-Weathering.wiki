@@ -3,21 +3,21 @@
 [Wiki home](https://github.com/Atlasroar/Immersive-Weathering/wiki/Home) | [Players](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players) | [Developers](https://github.com/Atlasroar/Immersive-Weathering/wiki/Developers)
 
 Java source links below use the root package
-[`com.ordana.immersive_weathering`](https://github.com/Atlasroar/Immersive-Weathering/tree/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering).
+[`com.ordana.immersive_weathering`](https://github.com/Atlasroar/Immersive-Weathering/tree/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering).
 
 ## Startup and ownership
 
 | Location | Responsibility |
 | --- | --- |
-| [`src/main/java`](https://github.com/Atlasroar/Immersive-Weathering/tree/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java) | Gameplay, registries, data codecs, generated packs, client setup, configuration, networking, and mixins |
-| [`fabric` package](https://github.com/Atlasroar/Immersive-Weathering/tree/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/fabric) | Fabric entrypoint, interaction callbacks, wax pairs, and ceiling/wall item placement |
-| [`src/main/resources`](https://github.com/Atlasroar/Immersive-Weathering/tree/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/resources) | Fabric metadata, two registered mixin manifests, access widener, assets, data, and optional resource packs |
-| [`build.gradle`](https://github.com/Atlasroar/Immersive-Weathering/blob/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/build.gradle), [`gradle.properties`](https://github.com/Atlasroar/Immersive-Weathering/blob/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/gradle.properties), [`settings.gradle`](https://github.com/Atlasroar/Immersive-Weathering/blob/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/settings.gradle) | One root Fabric Loom build, Java 17, versions, and external dependencies; no subprojects |
+| [`src/main/java`](https://github.com/Atlasroar/Immersive-Weathering/tree/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java) | Gameplay, registries, data codecs, generated packs, client setup, configuration, networking, and mixins |
+| [`fabric` package](https://github.com/Atlasroar/Immersive-Weathering/tree/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/fabric) | Fabric entrypoint, interaction callbacks, wax pairs, and ceiling/wall item placement |
+| [`src/main/resources`](https://github.com/Atlasroar/Immersive-Weathering/tree/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/resources) | Fabric metadata, two registered mixin manifests, access widener, assets, data, and optional resource packs |
+| [`build.gradle`](https://github.com/Atlasroar/Immersive-Weathering/blob/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/build.gradle), [`gradle.properties`](https://github.com/Atlasroar/Immersive-Weathering/blob/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/gradle.properties), [`settings.gradle`](https://github.com/Atlasroar/Immersive-Weathering/blob/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/settings.gradle) | One root Fabric Loom build, Java 17, versions, and external dependencies; no subprojects |
 
 Fabric metadata loads
-[`ImmersiveWeatheringFabric`](https://github.com/Atlasroar/Immersive-Weathering/blob/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/fabric/ImmersiveWeatheringFabric.java).
+[`ImmersiveWeatheringFabric`](https://github.com/Atlasroar/Immersive-Weathering/blob/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/fabric/ImmersiveWeatheringFabric.java).
 Its `onInitialize` calls
-[`ImmersiveWeathering.commonInit`](https://github.com/Atlasroar/Immersive-Weathering/blob/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/ImmersiveWeathering.java),
+[`ImmersiveWeathering.commonInit`](https://github.com/Atlasroar/Immersive-Weathering/blob/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/ImmersiveWeathering.java),
 then registers Fabric interaction callbacks and waxable pairs.
 Common initialization constructs config specs, initializes client setup only on
 the physical client, registers the generated server pack and reload listeners,
@@ -48,22 +48,22 @@ config screen, lifecycle, registries, events, networking, and generated packs.
 
 | System | Start reading here | Coupled surfaces |
 | --- | --- | --- |
-| Registration | [`reg`](https://github.com/Atlasroar/Immersive-Weathering/tree/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/reg) | Items/blocks, tags, creative visibility, recipes, loot, dynamic wood/leaf registration |
-| Moss and cracking | [`Weatherable`](https://github.com/Atlasroar/Immersive-Weathering/blob/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/util/Weatherable.java), [`PatchSpreader`](https://github.com/Atlasroar/Immersive-Weathering/blob/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/util/PatchSpreader.java), [`blocks/mossy`](https://github.com/Atlasroar/Immersive-Weathering/tree/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/blocks/mossy), [`blocks/cracked`](https://github.com/Atlasroar/Immersive-Weathering/tree/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/blocks/cracked) | Placement, neighbor updates, scheduled/random ticks, config influences, state transitions |
-| Rust | [`blocks/rusty`](https://github.com/Atlasroar/Immersive-Weathering/tree/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/blocks/rusty), [`ModWaxables`](https://github.com/Atlasroar/Immersive-Weathering/blob/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/reg/ModWaxables.java) | Weathering stages, wax pairs, door halves, scraping/sponging, recipes and tags |
-| Growths | [`BlockGrowthHandler`](https://github.com/Atlasroar/Immersive-Weathering/blob/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/data/block_growths/BlockGrowthHandler.java), [`ConfigurableBlockGrowth`](https://github.com/Atlasroar/Immersive-Weathering/blob/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/data/block_growths/growths/ConfigurableBlockGrowth.java) | Tick sources, owners, predicates, area conditions, placement/survival, datapack reload |
-| Fluid generators | [`FluidGeneratorsHandler`](https://github.com/Atlasroar/Immersive-Weathering/blob/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/data/fluid_generators/FluidGeneratorsHandler.java), [`LiquidBlockMixin`](https://github.com/Atlasroar/Immersive-Weathering/blob/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/mixins/LiquidBlockMixin.java) | Still/flowing fluid, prioritized generator lists, neighbors, generated state |
-| Leaves and bark | [`WeatheringHelper`](https://github.com/Atlasroar/Immersive-Weathering/blob/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/util/WeatheringHelper.java), [`LeafPileBlock`](https://github.com/Atlasroar/Immersive-Weathering/blob/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/blocks/LeafPileBlock.java) | Moonlight type relationships, decay, piles, rebarking, generated resources, colors |
-| User interactions | [`ModEvents`](https://github.com/Atlasroar/Immersive-Weathering/blob/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/events/ModEvents.java) | Ordered handlers; Fabric `UseBlockCallback`; durability, drops, stats, client effects |
-| Soils and plants | [`blocks/soil_types`](https://github.com/Atlasroar/Immersive-Weathering/tree/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/blocks/soil_types), [`CropBlockMixin`](https://github.com/Atlasroar/Immersive-Weathering/blob/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/mixins/CropBlockMixin.java) | Fertile tags, placement/survival, plant-specific mixins, growth speed |
-| Cold and fire | [`blocks/frosted`](https://github.com/Atlasroar/Immersive-Weathering/tree/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/blocks/frosted), [`blocks/charred`](https://github.com/Atlasroar/Immersive-Weathering/tree/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/blocks/charred), [`TemperatureManager`](https://github.com/Atlasroar/Immersive-Weathering/blob/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/util/TemperatureManager.java) | Biome/weather predicates, thin ice, icicles, freezing, smoldering, fire/lightning events |
-| Standalone snow | [`snow`](https://github.com/Atlasroar/Immersive-Weathering/tree/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/snow) | Explicit vanilla host schemas, placement hooks, scheduled falling, one sampled weather hook, static multipart models |
-| Sand-layer parity | [`sand`](https://github.com/Atlasroar/Immersive-Weathering/tree/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/sand) | Two color variants for 13 dry host schemas, native-state delegation, placement/falling/deposition, random-tick erosion and static multipart models |
-| Standalone fire | [`fire`](https://github.com/Atlasroar/Immersive-Weathering/tree/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/fire) | Per-entity ignition provenance, bounded server trials, successful direct torch combat, dynamic grass odds/ground preservation |
-| Standalone sandstorms | [`sandstorm`](https://github.com/Atlasroar/Immersive-Weathering/tree/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/sandstorm), [`client/SandstormEffects`](https://github.com/Atlasroar/Immersive-Weathering/blob/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/client/SandstormEffects.java) | Vanilla weather, dry subtype tags, exposed temporary slowdown, independent sampled deposition, guarded fog/dust/wind; no new dependencies |
-| Freezing wind / snowstorms | [`wind`](https://github.com/Atlasroar/Immersive-Weathering/tree/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/wind), [`snowstorm`](https://github.com/Atlasroar/Immersive-Weathering/tree/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/snowstorm) | Server-authoritative ephemeral gust, bounded source-water/fire/underside integration, native unlit torches, single existing sampled snow authority and guarded client presentation |
-| Entities and visuals | [`entities`](https://github.com/Atlasroar/Immersive-Weathering/tree/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/entities), [`ImmersiveWeatheringClient`](https://github.com/Atlasroar/Immersive-Weathering/blob/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/ImmersiveWeatheringClient.java), [`network`](https://github.com/Atlasroar/Immersive-Weathering/tree/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/network) | Physics/persistence, renderers, particles, color blending, server-to-client decay notifications |
-| Compatibility | [`integrations`](https://github.com/Atlasroar/Immersive-Weathering/tree/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/integrations) | Fabric EMI and Mod Menu entrypoints; external integrations must be verified individually |
+| Registration | [`reg`](https://github.com/Atlasroar/Immersive-Weathering/tree/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/reg) | Items/blocks, tags, creative visibility, recipes, loot, dynamic wood/leaf registration |
+| Moss and cracking | [`Weatherable`](https://github.com/Atlasroar/Immersive-Weathering/blob/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/util/Weatherable.java), [`PatchSpreader`](https://github.com/Atlasroar/Immersive-Weathering/blob/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/util/PatchSpreader.java), [`blocks/mossy`](https://github.com/Atlasroar/Immersive-Weathering/tree/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/blocks/mossy), [`blocks/cracked`](https://github.com/Atlasroar/Immersive-Weathering/tree/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/blocks/cracked) | Placement, neighbor updates, scheduled/random ticks, config influences, state transitions |
+| Rust | [`blocks/rusty`](https://github.com/Atlasroar/Immersive-Weathering/tree/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/blocks/rusty), [`ModWaxables`](https://github.com/Atlasroar/Immersive-Weathering/blob/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/reg/ModWaxables.java) | Weathering stages, wax pairs, door halves, scraping/sponging, recipes and tags |
+| Growths | [`BlockGrowthHandler`](https://github.com/Atlasroar/Immersive-Weathering/blob/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/data/block_growths/BlockGrowthHandler.java), [`ConfigurableBlockGrowth`](https://github.com/Atlasroar/Immersive-Weathering/blob/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/data/block_growths/growths/ConfigurableBlockGrowth.java) | Tick sources, owners, predicates, area conditions, placement/survival, datapack reload |
+| Fluid generators | [`FluidGeneratorsHandler`](https://github.com/Atlasroar/Immersive-Weathering/blob/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/data/fluid_generators/FluidGeneratorsHandler.java), [`LiquidBlockMixin`](https://github.com/Atlasroar/Immersive-Weathering/blob/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/mixins/LiquidBlockMixin.java) | Still/flowing fluid, prioritized generator lists, neighbors, generated state |
+| Leaves and bark | [`WeatheringHelper`](https://github.com/Atlasroar/Immersive-Weathering/blob/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/util/WeatheringHelper.java), [`LeafPileBlock`](https://github.com/Atlasroar/Immersive-Weathering/blob/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/blocks/LeafPileBlock.java) | Moonlight type relationships, decay, piles, rebarking, generated resources, colors |
+| User interactions | [`ModEvents`](https://github.com/Atlasroar/Immersive-Weathering/blob/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/events/ModEvents.java) | Ordered handlers; Fabric `UseBlockCallback`; durability, drops, stats, client effects |
+| Soils and plants | [`blocks/soil_types`](https://github.com/Atlasroar/Immersive-Weathering/tree/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/blocks/soil_types), [`CropBlockMixin`](https://github.com/Atlasroar/Immersive-Weathering/blob/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/mixins/CropBlockMixin.java) | Fertile tags, placement/survival, plant-specific mixins, growth speed |
+| Cold and fire | [`blocks/frosted`](https://github.com/Atlasroar/Immersive-Weathering/tree/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/blocks/frosted), [`blocks/charred`](https://github.com/Atlasroar/Immersive-Weathering/tree/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/blocks/charred), [`TemperatureManager`](https://github.com/Atlasroar/Immersive-Weathering/blob/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/util/TemperatureManager.java) | Biome/weather predicates, thin ice, icicles, freezing, smoldering, fire/lightning events |
+| Standalone snow | [`snow`](https://github.com/Atlasroar/Immersive-Weathering/tree/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/snow) | Explicit vanilla host schemas, placement hooks, scheduled falling, one sampled weather hook, static multipart models |
+| Sand-layer parity | [`sand`](https://github.com/Atlasroar/Immersive-Weathering/tree/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/sand) | Two color variants for 13 dry host schemas, native-state delegation, placement/falling/deposition, random-tick erosion and static multipart models |
+| Standalone fire | [`fire`](https://github.com/Atlasroar/Immersive-Weathering/tree/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/fire) | Per-entity ignition provenance, bounded server trials, successful direct torch combat, dynamic grass odds/ground preservation |
+| Standalone sandstorms | [`sandstorm`](https://github.com/Atlasroar/Immersive-Weathering/tree/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/sandstorm), [`client/SandstormEffects`](https://github.com/Atlasroar/Immersive-Weathering/blob/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/client/SandstormEffects.java) | Vanilla weather, dry subtype tags, exposed temporary slowdown, independent sampled deposition, guarded fog/dust/wind; no new dependencies |
+| Freezing wind / snowstorms | [`wind`](https://github.com/Atlasroar/Immersive-Weathering/tree/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/wind), [`snowstorm`](https://github.com/Atlasroar/Immersive-Weathering/tree/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/snowstorm) | Server-authoritative ephemeral gust, bounded source-water/fire/underside integration, native unlit torches, single existing sampled snow authority and guarded client presentation |
+| Entities and visuals | [`entities`](https://github.com/Atlasroar/Immersive-Weathering/tree/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/entities), [`ImmersiveWeatheringClient`](https://github.com/Atlasroar/Immersive-Weathering/blob/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/ImmersiveWeatheringClient.java), [`network`](https://github.com/Atlasroar/Immersive-Weathering/tree/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/network) | Physics/persistence, renderers, particles, color blending, server-to-client decay notifications |
+| Compatibility | [`integrations`](https://github.com/Atlasroar/Immersive-Weathering/tree/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/integrations) | Fabric EMI and Mod Menu entrypoints; external integrations must be verified individually |
 
 ## Important execution paths
 
@@ -153,13 +153,13 @@ occupied cells get no write. Entity push-up precedes the
 ordinary block update. Vanilla block/tag/attribute synchronization and save
 formats suffice; no CCA, custom packets or per-world storm state.
 
-### Sand covers and rain erosion (2.4.0)
+### Sand covers and rain erosion
 
 `SandHosts` registers `sand_covered_*` and `red_sand_covered_*` blocks for
-12 vanilla fences and dead bush: **26 wrappers**, no block entities/items.
-State schemas retain native connection property objects plus LAYERS, exclude
-WATERLOGGED, and reject wet/unsupported hosts. `SnowHosts.copy` is reused for
-generic property copying; snow registration/gameplay remains separate.
+the same **116 hosts** as snow: **232 wrappers**, no block entities/items.
+The common `PileCoveredBlock` stores every native property object plus LAYERS
+and rejects wet/unsupported host states. The published 2.5.0 inventory is still
+13 hosts/26 sand wrappers; this expanded inventory starts in 2.6.0.
 Raw host states go to native shape/neighbor/survival/interaction/loot methods.
 Full covers retain native fence replacement rules; a replaceable covered bush
 can become another supported host while retaining its cover. Shovels strip
@@ -187,9 +187,10 @@ tag. This exemption intentionally checks membership, not dry-storm
 classification or temperature; rainy tagged biomes are immune too. Zero layers
 restore the raw host or air, without drops. No weather-column scan is added.
 
-`tools/sand_resources.py` shares native host multipart/depth-biased model
-generation helpers with `tools/snow_resources.py`. It emits 26 blockstates,
-16 texture-referencing models and five semantic tags, without new binary assets.
+`tools/pile_resources.py` reads the common plant/structural inventory;
+`sand_resources.py` and `snow_resources.py` share its native model references.
+Sand emits 232 blockstates, 16 texture-referencing models and six semantic tags,
+including walls, without new binary assets.
 New modded hosts still need registered schemas/resources; no datapack host
 extension is implemented. See [sand controls](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Configuration#sand-piles)
 and [native fixture limits](https://github.com/Atlasroar/Immersive-Weathering/wiki/Developers-Development#sandstorm-mechanics-harness).
@@ -238,7 +239,7 @@ preserving callback-triggered registration reload behavior without a redundant
 preflight lookup. The public optional lookup API is unchanged.
 
 `AreaCheck` uses
-[`RandomizedBlockPositions`](https://github.com/Atlasroar/Immersive-Weathering/blob/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/util/RandomizedBlockPositions.java)
+[`RandomizedBlockPositions`](https://github.com/Atlasroar/Immersive-Weathering/blob/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/util/RandomizedBlockPositions.java)
 to shuffle invocation-local integer indices over immutable offset templates.
 Templates use vanilla `BlockPos.withinManhattanStream` shell order and a value
 key of three radii; backwards Fisher-Yates uses the same `java.util.Random`
@@ -354,9 +355,12 @@ unchanged. No loot, datapack or growth schema is added.
 
 ## Standalone snow ownership
 
-`SnowHosts` explicitly registers 72 `snow_covered_<host_path>` blocks: 12 fences,
-22 walls and 38 dry plants (34 vanilla, four IW). This does not replace existing `snowy_*` masonry IDs,
-`SnowGrowth`, their datapacks/configs, or leaf/sand mechanics. No automatic
+The 2.6.0 `PilePlants` inventory defines **75 vanilla vegetation blocks and
+seven IW plants**. `SnowHosts.structuralHosts` retains 12 fences and 22 walls.
+Both registries consume the same **116 hosts**: 116 snow wrappers and 232 sand
+wrappers. All pre-existing IDs remain registered; no saved-state migration.
+This does not replace existing `snowy_*` masonry IDs, `SnowGrowth`, their
+datapacks/configs, or leaf/flower-litter mechanics. No automatic
 modded-host discovery or dependency is added. `register` is an explicit startup
 integration point: register a block/supplier before registry freeze, preserve
 the host schema and supply matching resources/semantics. Block entities,
@@ -365,16 +369,38 @@ IW suppliers are resolved inside their deferred block registration callbacks,
 not during `commonInit`, before Moonlight has instantiated the original plants.
 
 The evaluated inheritance approach cannot safely pass a `LAYERS`-extended state
-to vanilla `WallBlock`'s exact-state shape maps. Instead, explicit schema classes
-inside `SnowCoveredBlock` share a deterministic delegating implementation:
+to vanilla `WallBlock`'s exact-state shape maps. Instead, `PileCoveredBlock`
+provides one deterministic delegating implementation; `SnowCoveredBlock` and
+`SandCoveredBlock` supply only pile-specific weather, physics and placement policy:
 vanilla methods receive a reconstructed **raw host state**, never a composite.
-Every property except `WATERLOGGED` is stored with its original property object;
-only dry hosts are eligible, so raw restoration always retains false waterlogging.
+Every property, including `WATERLOGGED` where present, is stored with its original
+property object; only dry host states qualify. A scoped constructor-only
+ThreadLocal supplies the native property schema during Block's superclass
+construction and restores its previous value in `finally`.
 Saplings retain `stage`; propagules also retain `age`/`hanging`; petals retain
 `facing`/`flower_amount`; weeds retain `age`; frosty plants retain `natural`.
 There is no per-cell block entity, NBT payload, packet, render attachment, mutable
 world cache or global scratch position. Ordinary block-state persistence and
 vanilla block updates provide save/client synchronization.
+
+Native plant callbacks run in a world-scoped `PileInteractions` context.
+`PilePlantWriteMixin` retains an existing mineral type/depth when Level.setBlock
+writes another supported dry plant into that cell. AIR/fluids/trees are not
+wrapped, and shoveling/removal does not open that scope. Nested calls restore
+their previous world even on exceptions. Growing-head/body transitions returned
+by native updateShape are covered directly. Failed 2x2 sapling restoration
+retains each original neighbor's independent cover.
+
+`PilePlantIdentityMixin` adds raw block/tag identity to covered states while
+retaining their own identity. Selected native concrete-type consumers (growing
+plant bodies, dripleaf stems, farmland, farmers, rabbits and bees) unwrap
+getBlock locally; world reads are not globally rewritten. Fire fuel queries
+use raw host states. IW growth dispatch and its target/area/neighbor predicates
+see raw vegetation; writes retain existing covers through the same scoped hook.
+Native support, light, age and placement constraints still apply. Farmland
+(including IW subclasses) and soul sand support mineral piles; side/ceiling
+attachment alone does not. Aquatics, wet states, tree/fruit blocks and arbitrary
+third-party plants remain outside the registered inventory.
 
 Shapes union raw host and vanilla snow outline/collision/support shapes.
 Vanilla block-state caches retain these position-independent shapes. Raw wall
@@ -414,9 +440,9 @@ remain a separate mixing/add-layer path and bypass the replacement preservation
 hook, so adding snow cannot reset the newly incremented layer count.
 The normal double-plant placement callback applies the same eligibility check
 to a covered upper cell, preserving its independent layer count too.
-`SnowDoublePlantMixin` recognizes raw/wrapped partners and preserves an existing
-partial-snow upper cell. The location-predicate fallback is restricted to explicit
-vanilla double-plant block-ID predicates against wrapped counterparts, with their
+`SnowDoublePlantMixin` recognizes raw/wrapped partners for all three covers and
+preserves an eligible covered upper cell. The location-predicate fallback handles
+explicit raw-host block-ID predicates against wrapped counterparts, with their
 state/tag checks and no NBT predicate. This retains paired grass/fern loot checks
 without replacing vanilla loot tables or ignoring datapack overrides.
 
@@ -461,7 +487,7 @@ Source was inspected during research; this is not a clean-room/source-unread
 claim. The implementation and static resources here are independently authored
 against IW/Mojang behavior; no SnowRealMagic source or assets were ported.
 
-English `block.immersive_weathering.snow_covered_*` display names cover all 72
+English `block.immersive_weathering.snow_covered_*` display names cover all 116
 registered hosts; the resource tests enforce exact inventory coverage without
 rewriting existing translations or other locales.
 

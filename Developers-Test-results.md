@@ -24,8 +24,8 @@ percentage that treats these different historical rounds as current acceptance.
 | Not observed | 5 | The expected event was not observed; this alone does not establish failure. |
 | Not applicable | 2 | Tester marked the setup inapplicable; no pass is inferred. |
 | Not reported | 18 | No individual verdict was supplied. |
-| Not run | 22 | No manual execution result is recorded for these checklist cases. |
-| **Total** | **131** | Historical per-ID records, not current-release certification. |
+| Not run | 28 | No manual execution result is recorded for these checklist cases. |
+| **Total** | **137** | Historical per-ID records, not current-release certification. |
 
 ## Recorded rounds and evidence limits
 
@@ -33,7 +33,7 @@ percentage that treats these different historical rounds as current acceptance.
 | --- | --- |
 | 2026-11-01, 2.0.6-beta.2 general features | 81 main cases: 58 Pass, one Fail, one Mixed, five Not observed, one Not applicable, 15 Not reported. W01/W02 explicitly covered all listed blocks. Exact effective gamerules, durations, counts, seed, configs, logs, screenshots and a fresh full mod inventory were not supplied. Accelerated random ticking was the planned method, not measured rate evidence. |
 | Stone-brick subcases, same round | SB01-SB06 Pass, six additional subcases. The user explicitly authorized closing [#11](https://github.com/Atlasroar/Immersive-Weathering/issues/11); no code fix or equality of spread rates is inferred. |
-| W09/W10 source qualification | Tester could not find steel wool and attributed its behavior to axes. The reported outcomes are retained, but [ModItems](https://github.com/Atlasroar/Immersive-Weathering/blob/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/reg/ModItems.java) still registers steel wool and [ModEvents](https://github.com/Atlasroar/Immersive-Weathering/blob/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/events/ModEvents.java) retains its interaction path; removal/replacement is not established by that report. |
+| W09/W10 source qualification | Tester could not find steel wool and attributed its behavior to axes. The reported outcomes are retained, but [ModItems](https://github.com/Atlasroar/Immersive-Weathering/blob/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/reg/ModItems.java) still registers steel wool and [ModEvents](https://github.com/Atlasroar/Immersive-Weathering/blob/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/events/ModEvents.java) retains its interaction path; removal/replacement is not established by that report. |
 | 2026-11-01, 2.1.0-beta.1 follow-up | Broad jar-working report also identified flowers replacing snow and requested shared weeds, more dry plants, common config and frosty grass. It was not an itemized N-case pass. |
 | 2026-11-01, 2.1.0-beta.2 snow | N01-N11 Pass; N12-N14 Not reported. No new complete per-control/config/mod inventory. Later short-fern appearance in stable 2.1.0 is not certified by the earlier report. |
 | Paired-growth follow-up | Original G07 Fail remains historical. The implementation and deterministic fixture changes do not create an in-game verdict. Later N11 Pass is broad and does not itemize each grass/fern/seagrass transition. |
@@ -41,6 +41,7 @@ percentage that treats these different historical rounds as current acceptance.
 | Sandstorms, introduced in 2.3.0 | ST01-ST08 Not run; old snow/fire observations do not verify storms. |
 | 2026-11-02, 2.4.0 sand/thunder | SP01-SP07 Pass; SP08 Not applicable. These are user-reported test-ID verdicts, not agent reproductions or an inventory of every host/configuration variant. No reason for SP08 was supplied. |
 | Freezing wind/snowstorms, introduced in 2.5.0 | FW01-FW08 Not run. Release, deployment, builds, native fixtures and init-only startup do not establish in-world visuals, audio, gameplay, multiplayer or optional-mod coexistence. |
+| Shared mineral-pile plants, introduced in 2.6.0 | MP01-MP06 Not run. Automated state/model/bonemeal/lifecycle assertions and init-only Mixin audits do not certify real rendering, AI, gameplay, multiplayer or optional-mod coexistence. Earlier SP/N passes cover only their original artifact/scope. |
 
 ### Documented sand/thunder round setup
 
@@ -191,6 +192,17 @@ An introduction/checklist version with no test date is not a tested artifact.
 | W08 | Pass | 2026-11-01 | 2.0.6-beta.2 | User-reported test-ID result; individual controls were not itemized. |
 | W09 | Pass | 2026-11-01 | 2.0.6-beta.2 | Axe report retained; steel-wool acquisition/use was not established. |
 | W10 | Pass | 2026-11-01 | 2.0.6-beta.2 | Wax/axe report retained; source still registers steel wool; no proof of its removal. |
+
+### Shared mineral-pile coverage
+
+| Test ID | Result | Date | Artifact / round | Evidence / qualification |
+| --- | --- | --- | --- | --- |
+| MP01 | Not run | - | 2.6.0 checklist | Expanded inventory/placement/state/rendering; no manual evidence. |
+| MP02 | Not run | - | 2.6.0 checklist | Native growth/bonemeal/head-body transitions; no manual evidence. |
+| MP03 | Not run | - | 2.6.0 checklist | Harvest/contact/dripleaf/AI interactions; no manual evidence. |
+| MP04 | Not run | - | 2.6.0 checklist | Cultivated soils, support loss and falling; no manual evidence. |
+| MP05 | Not run | - | 2.6.0 checklist | Shoveling, mature/paired loot and replacement; no manual evidence. |
+| MP06 | Not run | - | 2.6.0 checklist | Weather/config/reload/network/coexistence; no manual evidence. |
 
 ## Recording another round
 

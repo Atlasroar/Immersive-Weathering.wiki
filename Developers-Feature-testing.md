@@ -152,6 +152,49 @@ Probabilistic observations need counted trials, not a promise of gusts in a
 short wait. Restore all changed settings and delete only fixtures created for
 this round. Record each variant using the [result record](#return-results-by-test-id).
 
+## Shared mineral-pile plants
+
+Use the [common inventory](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Features#shared-mineral-pile-plants):
+75 vanilla vegetation blocks and all seven IW plants, plus the 12 vanilla
+fences and 22 walls. Repeat with snow, regular sand and red sand independently.
+Record exact plant states and each variant rather than one group verdict.
+
+### MP01
+
+**Replicate:** Place each supported dry plant before its pile and, where a native item exists, into an existing pile. Compare depths 1, 4 and 8; snow-first placement uses partial layers 1-7. Exercise ages, faces, halves, petal counts, dripleaf tilt and bamboo leaves. Include every IW plant. Rotate/mirror structures and save/reopen.
+
+**Expected and controls:** Native properties, mineral identity/depth, shape and tint persist. Snow alone temporarily uses frosty short-grass/fern models. Compare waterlogged states, seagrass/kelp/lily pads, a chest and an unsupported third-party plant: none is a mineral host. Do not mix different minerals in one cover.
+
+### MP02
+
+**Replicate:** Bone-meal and naturally grow covered crops, weeds, cocoa, stems, torchflower, pitcher, berries, saplings and mushrooms beside raw controls. Exercise failed and successful 2x2 saplings. Grow bamboo, cane, cactus and both upward/downward vines through covered head/body cells. Observe normal light/support requirements.
+
+**Expected and controls:** Growth changes the same native properties and uses native limits. Existing covered cells retain their independent mineral/depth through supported plant transitions; new shoots and tree blocks are not automatically coated. Harvest/reset and repeat with general.block_growths disabled to separate native growth from IW transformations.
+
+### MP03
+
+**Replicate:** Harvest sweet/glow berries, shear/spread ivy or moss where supported, step into cactus/berries/weeds/wither rose and trigger dripleaf tilt/projectile resets. Compare the same native states without a cover. Test villager harvesting/replanting, rabbit raids and bee crop growth in isolated plots.
+
+**Expected and controls:** Host actions, contact effects, native inventory costs and resulting states stay consistent. Unaffected neighboring covers keep their own depth/color. Exclude active weather erosion/melting while comparing native interactions.
+
+### MP04
+
+**Replicate:** Grow crops over vanilla and IW farmland and Nether wart over soul sand. Remove the floor beneath a still-valid side/ceiling plant; separately remove its actual support or a double-plant partner. Drop matching piles onto valid plants and beside incompatible/full/wet cells. Disable falling snow independently.
+
+**Expected and controls:** Cultivated soils support all three minerals. A side/ceiling attachment alone never suspends a pile; unsupported material detaches while a valid host stays. Invalid hosts resolve without duplicate plant/pile loot. Falling merging stops at eight and does not overwrite incompatible occupied cells.
+
+### MP05
+
+**Replicate:** Shovel each mineral off mature/immature crops, paired plants, multiface plants and structures in Survival/Creative. Break whole covers using hand, proper tools, shears, Fortune and Silk Touch beside raw-host and plain-pile controls. Compare all depths and save/reopen.
+
+**Expected and controls:** Shoveling preserves exact host state; Survival costs one durability and ordinary pile loot, Creative no cover loot. Whole breaking uses native host plus pile loot, with correct single drops for paired plants and crop maturity. Native replacement protection and independent mixing toggles remain.
+
+### MP06
+
+**Replicate:** Exercise cold snowfall/thunder, desert/badlands sand deposition, actual rain erosion and bright-light snow melt over the shared plant inventory. Toggle snow/sand host_mixing independently. F3+T reload, change biome/dimension, save/reopen and repeat on a matching two-client dedicated server with the intended optional mods/resource packs.
+
+**Expected and controls:** The same host eligibility applies to all three minerals, but weather caps, snow melt, sand erosion and subtype rules stay distinct. Disabled mixing stops new covers without making saved covers unremovable. Leaf piles and azalea-flower litter keep their separate existing behavior.
+
 ## Sand and thunder
 
 Use a disposable/backed-up cheats-enabled world and restore all settings
@@ -177,7 +220,7 @@ states; graphics alone are insufficient.
 
 ### SP01
 
-**Replicate:** For regular and red piles, place each of the 12 vanilla fences and a dead bush before sand and then into sand. Test depths 1, 4 and 8. Connect/disconnect neighboring fences and gates; attach a lead; rotate a saved structure. Compare waterlogged fence, cactus, wall and a modded plant.
+**Replicate:** For regular and red piles, place each of the 12 vanilla fences and a dead bush before sand and then into sand. Test depths 1, 4 and 8. Connect/disconnect neighboring fences and gates; attach a lead; rotate a saved structure. Compare waterlogged fences and an unsupported third-party plant; use MP01 for the expanded plants/walls.
 
 **Expected and controls:** Both orders retain the native dry host, color and exact layer count, including eight. Connections/collision/leads remain native. Unsupported/wet hosts do not become covers. Regular/red layers do not merge. No datapack-only modded-host claim.
 
@@ -799,8 +842,8 @@ Record the exact missing behavior in
 cracking, tool conversion, or a different growth. Keep issue history separate
 from a new replication; see the [results ledger](https://github.com/Atlasroar/Immersive-Weathering/wiki/Developers-Test-results).
 Authoritative variant maps:
-[Mossable](https://github.com/Atlasroar/Immersive-Weathering/blob/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/blocks/mossy/Mossable.java)
-and [Crackable](https://github.com/Atlasroar/Immersive-Weathering/blob/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/blocks/cracked/Crackable.java).
+[Mossable](https://github.com/Atlasroar/Immersive-Weathering/blob/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/blocks/mossy/Mossable.java)
+and [Crackable](https://github.com/Atlasroar/Immersive-Weathering/blob/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/blocks/cracked/Crackable.java).
 
 ## T: trees, piles, ivy, and azalea
 
@@ -995,7 +1038,7 @@ For each row, record a vegetation result and, where present, a sapling result.
 | Desert / badlands / eroded badlands | Grass, dune grass, dead bush | No separate rule for these three |
 | Wooded badlands / savanna / savanna plateau / windswept savanna | Grass, dune grass, dead bush | Acacia |
 
-The [shipped growth definitions](https://github.com/Atlasroar/Immersive-Weathering/tree/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/resources/data/immersive_weathering/block_growths)
+The [shipped growth definitions](https://github.com/Atlasroar/Immersive-Weathering/tree/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/resources/data/immersive_weathering/block_growths)
 are authoritative for exact owners, biome lists, replacement predicates, output
 weights, density checks, and chances. The base and biome-specific rules can both
 apply; disabling just one grass rule does not necessarily remove all grass.
@@ -1082,7 +1125,7 @@ apply; disabling just one grass rule does not necessarily remove all grass.
 
 
 **Vibration diagnostic:** the inspected
-[icicle listener](https://github.com/Atlasroar/Immersive-Weathering/blob/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/entities/IcicleBlockEntity.java)
+[icicle listener](https://github.com/Atlasroar/Immersive-Weathering/blob/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/entities/IcicleBlockEntity.java)
 looks up volume using `context.affectedState()` in a map keyed by `GameEvent`,
 rather than using the event. This suggests vibration-only falling may not
 trigger. Ordinary footsteps are not in its explicit event-volume table either.
@@ -1091,7 +1134,7 @@ do not try to compensate with a larger random-tick speed. Recreate the icicle
 after changing the reaction flag: listener radius is captured at construction.
 
 **Food/config caveat:** the inspected
-[icicle food definition](https://github.com/Atlasroar/Immersive-Weathering/blob/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/reg/ModFoods.java)
+[icicle food definition](https://github.com/Atlasroar/Immersive-Weathering/blob/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/reg/ModFoods.java)
 unconditionally includes 80 game ticks of Fire Resistance. Do not assume the
 separate `icicle_fire_resistance` flag is a verified working gate. Likewise,
 the inspected brick-repair handler does not check the setting named
@@ -1262,8 +1305,8 @@ retest unexpected results without accelerated magma growth.
 **Expected and controls:** The contacted sand target becomes vitrified sand, without needing lightning.
 
 
-Exact [fluid-generator JSON](https://github.com/Atlasroar/Immersive-Weathering/tree/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/resources/data/immersive_weathering/fluid_generators)
-and [adjacency interpretation](https://github.com/Atlasroar/Immersive-Weathering/blob/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/data/fluid_generators/SelfFluidGenerator.java)
+Exact [fluid-generator JSON](https://github.com/Atlasroar/Immersive-Weathering/tree/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/resources/data/immersive_weathering/fluid_generators)
+and [adjacency interpretation](https://github.com/Atlasroar/Immersive-Weathering/blob/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/data/fluid_generators/SelfFluidGenerator.java)
 are the reference if a rig gives an unexpected result.
 
 ## Q: crafting, presentation, configuration, and regressions
@@ -1324,8 +1367,8 @@ are the reference if a rig gives an unexpected result.
 
 
 Worldgen eligibility is registered in
-[ModFeatures](https://github.com/Atlasroar/Immersive-Weathering/blob/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/java/com/ordana/immersive_weathering/reg/ModFeatures.java);
-[biome tags](https://github.com/Atlasroar/Immersive-Weathering/tree/aee75dac06eed58cdb17e76dc9b93c105ea4c0b0/src/main/resources/data/immersive_weathering/tags/worldgen/biome)
+[ModFeatures](https://github.com/Atlasroar/Immersive-Weathering/blob/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/java/com/ordana/immersive_weathering/reg/ModFeatures.java);
+[biome tags](https://github.com/Atlasroar/Immersive-Weathering/tree/2a902b3d5a7431e3152aa74bcff77978ac1b42d1/src/main/resources/data/immersive_weathering/tags/worldgen/biome)
 and configured/placed features determine actual sites. Use the
 [configuration guide](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Configuration) and
 [generated reference](https://github.com/Atlasroar/Immersive-Weathering/wiki/Developers-Reference) for settings/defaults,
