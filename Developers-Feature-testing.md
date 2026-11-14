@@ -844,8 +844,8 @@ Record the exact missing behavior in
 cracking, tool conversion, or a different growth. Keep issue history separate
 from a new replication; see the [results ledger](https://github.com/Atlasroar/Immersive-Weathering/wiki/Developers-Test-results).
 Authoritative variant maps:
-[Mossable](https://github.com/Atlasroar/Immersive-Weathering/blob/1c256592180af401a781edda87c53ba853f3ea33/src/main/java/com/ordana/immersive_weathering/blocks/mossy/Mossable.java)
-and [Crackable](https://github.com/Atlasroar/Immersive-Weathering/blob/1c256592180af401a781edda87c53ba853f3ea33/src/main/java/com/ordana/immersive_weathering/blocks/cracked/Crackable.java).
+[Mossable](https://github.com/Atlasroar/Immersive-Weathering/blob/d49a138f1fd43e9f04a68887d124a2b1396d5506/src/main/java/com/ordana/immersive_weathering/blocks/mossy/Mossable.java)
+and [Crackable](https://github.com/Atlasroar/Immersive-Weathering/blob/d49a138f1fd43e9f04a68887d124a2b1396d5506/src/main/java/com/ordana/immersive_weathering/blocks/cracked/Crackable.java).
 
 ## T: trees, piles, ivy, and azalea
 
@@ -1040,7 +1040,7 @@ For each row, record a vegetation result and, where present, a sapling result.
 | Desert / badlands / eroded badlands | Grass, dune grass, dead bush | No separate rule for these three |
 | Wooded badlands / savanna / savanna plateau / windswept savanna | Grass, dune grass, dead bush | Acacia |
 
-The [shipped growth definitions](https://github.com/Atlasroar/Immersive-Weathering/tree/1c256592180af401a781edda87c53ba853f3ea33/src/main/resources/data/immersive_weathering/block_growths)
+The [shipped growth definitions](https://github.com/Atlasroar/Immersive-Weathering/tree/d49a138f1fd43e9f04a68887d124a2b1396d5506/src/main/resources/data/immersive_weathering/block_growths)
 are authoritative for exact owners, biome lists, replacement predicates, output
 weights, density checks, and chances. The base and biome-specific rules can both
 apply; disabling just one grass rule does not necessarily remove all grass.
@@ -1127,7 +1127,7 @@ apply; disabling just one grass rule does not necessarily remove all grass.
 
 
 **Vibration diagnostic:** the inspected
-[icicle listener](https://github.com/Atlasroar/Immersive-Weathering/blob/1c256592180af401a781edda87c53ba853f3ea33/src/main/java/com/ordana/immersive_weathering/entities/IcicleBlockEntity.java)
+[icicle listener](https://github.com/Atlasroar/Immersive-Weathering/blob/d49a138f1fd43e9f04a68887d124a2b1396d5506/src/main/java/com/ordana/immersive_weathering/entities/IcicleBlockEntity.java)
 looks up volume using `context.affectedState()` in a map keyed by `GameEvent`,
 rather than using the event. This suggests vibration-only falling may not
 trigger. Ordinary footsteps are not in its explicit event-volume table either.
@@ -1136,7 +1136,7 @@ do not try to compensate with a larger random-tick speed. Recreate the icicle
 after changing the reaction flag: listener radius is captured at construction.
 
 **Food/config caveat:** the inspected
-[icicle food definition](https://github.com/Atlasroar/Immersive-Weathering/blob/1c256592180af401a781edda87c53ba853f3ea33/src/main/java/com/ordana/immersive_weathering/reg/ModFoods.java)
+[icicle food definition](https://github.com/Atlasroar/Immersive-Weathering/blob/d49a138f1fd43e9f04a68887d124a2b1396d5506/src/main/java/com/ordana/immersive_weathering/reg/ModFoods.java)
 unconditionally includes 80 game ticks of Fire Resistance. Do not assume the
 separate `icicle_fire_resistance` flag is a verified working gate. Likewise,
 the inspected brick-repair handler does not check the setting named
@@ -1307,8 +1307,8 @@ retest unexpected results without accelerated magma growth.
 **Expected and controls:** The contacted sand target becomes vitrified sand, without needing lightning.
 
 
-Exact [fluid-generator JSON](https://github.com/Atlasroar/Immersive-Weathering/tree/1c256592180af401a781edda87c53ba853f3ea33/src/main/resources/data/immersive_weathering/fluid_generators)
-and [adjacency interpretation](https://github.com/Atlasroar/Immersive-Weathering/blob/1c256592180af401a781edda87c53ba853f3ea33/src/main/java/com/ordana/immersive_weathering/data/fluid_generators/SelfFluidGenerator.java)
+Exact [fluid-generator JSON](https://github.com/Atlasroar/Immersive-Weathering/tree/d49a138f1fd43e9f04a68887d124a2b1396d5506/src/main/resources/data/immersive_weathering/fluid_generators)
+and [adjacency interpretation](https://github.com/Atlasroar/Immersive-Weathering/blob/d49a138f1fd43e9f04a68887d124a2b1396d5506/src/main/java/com/ordana/immersive_weathering/data/fluid_generators/SelfFluidGenerator.java)
 are the reference if a rig gives an unexpected result.
 
 ## Q: crafting, presentation, configuration, and regressions
@@ -1369,8 +1369,8 @@ are the reference if a rig gives an unexpected result.
 
 
 Worldgen eligibility is registered in
-[ModFeatures](https://github.com/Atlasroar/Immersive-Weathering/blob/1c256592180af401a781edda87c53ba853f3ea33/src/main/java/com/ordana/immersive_weathering/reg/ModFeatures.java);
-[biome tags](https://github.com/Atlasroar/Immersive-Weathering/tree/1c256592180af401a781edda87c53ba853f3ea33/src/main/resources/data/immersive_weathering/tags/worldgen/biome)
+[ModFeatures](https://github.com/Atlasroar/Immersive-Weathering/blob/d49a138f1fd43e9f04a68887d124a2b1396d5506/src/main/java/com/ordana/immersive_weathering/reg/ModFeatures.java);
+[biome tags](https://github.com/Atlasroar/Immersive-Weathering/tree/d49a138f1fd43e9f04a68887d124a2b1396d5506/src/main/resources/data/immersive_weathering/tags/worldgen/biome)
 and configured/placed features determine actual sites. Use the
 [configuration guide](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Configuration) and
 [generated reference](https://github.com/Atlasroar/Immersive-Weathering/wiki/Developers-Reference) for settings/defaults,

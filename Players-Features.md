@@ -25,6 +25,11 @@ a dedicated stone-brick comparison matrix.
 Not every block has every variant. Tool actions can consume items or durability.
 Do not infer that the mod weathers arbitrary blocks from other mods.
 
+The 2.8.0 [IW growth sampling setting](https://github.com/Atlasroar/Immersive-Weathering/wiki/Players-Configuration#iw-growth-sampling)
+defaults to 50% of sampled block/sky growth opportunities. Expect slower
+progression; choose 100% for legacy sampling. This is not a blanket slowdown of
+vanilla ticks, tool actions or standalone weather systems.
+
 ## Freezing wind and thunder snowstorms
 
 **Added in 2.5.0; not present in the published 2.4.0 jar.**
@@ -370,9 +375,9 @@ cold or lightning effects.
 ## Recipes and natural generators
 
 For exact crafting recipes, consult the installed pack's recipe display and the
-[shipped recipes](https://github.com/Atlasroar/Immersive-Weathering/tree/1c256592180af401a781edda87c53ba853f3ea33/src/main/resources/data/immersive_weathering/recipes).
+[shipped recipes](https://github.com/Atlasroar/Immersive-Weathering/tree/d49a138f1fd43e9f04a68887d124a2b1396d5506/src/main/resources/data/immersive_weathering/recipes).
 Natural fluid generators have separate
-[data definitions](https://github.com/Atlasroar/Immersive-Weathering/tree/1c256592180af401a781edda87c53ba853f3ea33/src/main/resources/data/immersive_weathering/fluid_generators);
+[data definitions](https://github.com/Atlasroar/Immersive-Weathering/tree/d49a138f1fd43e9f04a68887d124a2b1396d5506/src/main/resources/data/immersive_weathering/fluid_generators);
 their output depends on flow, neighboring blocks, and generator priority.
 Do not rely on older upstream wiki layouts as current instructions.
 
